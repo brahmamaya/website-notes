@@ -608,3 +608,20 @@ body{overscroll-behavior-y:none}
   .tray-l{display:none}.tray{gap:8px;padding:0 18px}.dots{grid-template-columns:repeat(3,22px);gap:6px}.sw{width:22px;height:22px}
 }
 @media(max-width:1150px){.chip{bottom:36%}.chip .ci{width:46px;height:44px}.chip .hl{width:46px;height:44px}}
+
+/* ---- hero paper like Freenotes: calm warm grey, fine grain, soft dots (no coloured glows) ---- */
+.hero{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"),
+  radial-gradient(circle at 2px 2px,rgba(60,56,50,.2) 1.6px,transparent 2px) 0 0/29px 29px,
+  #f2f0eb}
+html{background:linear-gradient(#f2f0eb 50%,#17143f 50%)}
+
+/* ---- store buttons: small white badges like the real ones ---- */
+.store,.store.soon{padding:6px 14px 6px 11px;gap:8px;border-radius:9px;background:#fff;color:#111;border:1px solid rgba(0,0,0,.14);box-shadow:0 1px 2px rgba(0,0,0,.05);font-weight:500}
+.store small{font-size:.6rem;font-weight:500;opacity:.85;letter-spacing:0}
+.store b{font-size:1.02rem;font-weight:500;letter-spacing:0}
+.store svg{width:22px;height:22px;flex:none}
+.store.play:hover{transform:translateY(-2px);box-shadow:0 8px 16px -8px rgba(0,0,0,.3)}
+.store.soon{cursor:default}
+.store.soon::after{right:-8px;top:-12px;font-size:1.2rem}
+.cta{gap:12px}
