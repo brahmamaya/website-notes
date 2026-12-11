@@ -731,3 +731,18 @@ body{background:#fff}
 .f-base{margin-top:0}
 .foot .f-base .brand span{display:inline}
 @media(max-width:860px){.fd2{display:none}.fd1{top:30px;right:6%}.f-word{margin-top:34px}}
+
+/* ---- footer: light lavender paper instead of dark navy ---- */
+.foot{background:#efeaff;color:#4a4670;box-shadow:0 -22px 34px -26px rgba(60,40,140,.22)}
+.f-big{color:var(--navy)}
+.f-sub{color:#5b5880}
+.f-cols h3{color:#6a47e0}
+.f-cols a{color:#2e2a5c;opacity:.85}.f-cols a:hover{color:var(--navy)}
+.f-word{-webkit-text-stroke:2px rgba(60,40,140,.16)}
+.f-base{border-top-color:rgba(60,40,140,.16)}
+.f-base .brand,.foot .brand{color:var(--navy)}
+.foot .sign{color:#17143f}
+.foot .thanks{color:#6a47e0}
+.foot .store,.foot .store.soon{border-color:rgba(60,40,140,.2);box-shadow:0 2px 6px -2px rgba(60,40,140,.2)}
+.fd1 path{stroke:#ff9d3d}
+html{background:linear-gradient(#fff 50%,#efeaff 50%)}
