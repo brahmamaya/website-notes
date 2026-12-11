@@ -12,7 +12,7 @@
 <meta property="og:image" content="img/og.png">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261211d">
+<link rel="stylesheet" href="style.css?v=20261211e">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -220,8 +220,9 @@
         <button type="button" data-k="3"><b>D</b><span>no</span><i><u></u></i><em>0</em></button>
       </div><button class="link" id="pollreset" type="button" data-en="start again" data-hi="dobara shuru">start again</button></div>
     <div class="demo timer reveal" id="timer"><h3 data-en="Timer" data-hi="Timer">Timer</h3>
-      <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bgc"/><circle cx="60" cy="60" r="52" class="fgc" id="ringfg" pathLength="1"/></svg><b id="tleft">1:00</b></div>
-      <div class="tb"><button class="btn btn-primary btn-sm" id="tgo" type="button" data-en="Start" data-hi="Shuru">Start</button><button class="btn btn-ghost btn-sm" id="tmin" type="button">+1 min</button></div></div>
+      <div class="tpre" role="group" aria-label="Timer length"><button type="button" data-m="1" class="on">1</button><button type="button" data-m="3">3</button><button type="button" data-m="5">5</button><button type="button" data-m="10">10</button><span data-en="min" data-hi="min">min</span></div>
+      <div class="ring" id="tring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="tgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#ffb703"/></linearGradient></defs><circle cx="60" cy="60" r="59" class="tk" pathLength="60"/><circle cx="60" cy="60" r="50" class="bgc"/><circle cx="60" cy="60" r="50" class="fgc" id="ringfg" pathLength="1"/></svg><b id="tleft">1:00</b><em id="tmsg" aria-live="polite"></em></div>
+      <div class="tb"><button class="btn btn-primary" id="tgo" type="button" data-en="Start" data-hi="Shuru">Start</button><button class="btn btn-ghost btn-sm" id="treset" type="button" data-en="Reset" data-hi="Reset">Reset</button></div></div>
     <div class="demo tapeq reveal" id="tapeq"><h3 data-en="Tape" data-hi="Tape">Tape</h3><p class="q" data-en="Quick maths: what is 12 × 12?" data-hi="Jaldi se: 12 × 12 kitna hota hai?">Quick maths: what is 12 × 12?</p>
       <button class="ans" id="ans" type="button" aria-pressed="false"><span>144</span><em data-en="tap to lift" data-hi="tap karo">tap to lift</em></button></div>
     <div class="demo pdfd reveal"><h3>PDF &amp; slides</h3><div class="pg" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 120 60"><ellipse cx="62" cy="34" rx="50" ry="16" pathLength="1"/></svg></div><p data-en="Open a PDF or PowerPoint and write straight on it." data-hi="PDF ya PowerPoint kholo aur seedha us par likho.">Open a PDF or PowerPoint and write straight on it.</p></div>
@@ -280,6 +281,6 @@
 <i class="prog" id="prog" aria-hidden="true"></i>
 <button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M12 20V8m0 0l-6 6m6-6l6 6"/></svg></button>
 <div class="cursor" id="cursor" aria-hidden="true"><div class="tilt"></div><i class="ring"></i></div>
-<script src="app.js?v=20261211d" defer></script>
+<script src="app.js?v=20261211e" defer></script>
 </body>
 </html>

@@ -225,19 +225,29 @@
   $('#pollreset').addEventListener('click', () => { votes.fill(0); paintPoll(); });
   paintPoll();
 
-  const ring = $('#ringfg'), tleft = $('#tleft'), tgo = $('#tgo');
+  const ring = $('#ringfg'), tleft = $('#tleft'), tgo = $('#tgo'), tbox = $('#timer'), tmsg = $('#tmsg');
   let total = 60, left = 60, tmr = null;
-  const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-  const paintT = () => { tleft.textContent = fmt(left); ring.style.strokeDashoffset = String(1 - left / total); };
+  const fmt = (s) => Math.floor(Math.ceil(s) / 60) + ':' + String(Math.ceil(s) % 60).padStart(2, '0');
+  const paintT = () => {
+    tleft.textContent = fmt(left); ring.style.strokeDashoffset = String(1 - left / total);
+    tbox.classList.toggle('low', left > 0 && left <= 10 && !!tmr);
+    tbox.classList.toggle('done', left <= 0);
+    tmsg.textContent = left <= 0 ? "time's up!" : '';
+  };
+  const stopT = (label) => { clearInterval(tmr); tmr = null; tbox.classList.remove('run'); tgo.textContent = label || 'Resume'; paintT(); };
+  const resetT = () => { clearInterval(tmr); tmr = null; left = total; tbox.classList.remove('run', 'low', 'done'); tgo.textContent = 'Start'; paintT(); ring.style.strokeDashoffset = '0'; };
   paintT(); ring.style.strokeDashoffset = '0';
-  const stopT = () => { clearInterval(tmr); tmr = null; tgo.textContent = 'Resume'; };
   tgo.addEventListener('click', () => {
     if (tmr) { stopT(); return; }
     if (left <= 0) left = total;
-    tgo.textContent = 'Pause';
-    tmr = setInterval(() => { left = Math.max(0, left - 0.25); paintT(); if (left <= 0) { clearInterval(tmr); tmr = null; tgo.textContent = 'Again'; } }, 250);
+    tgo.textContent = 'Pause'; tbox.classList.add('run'); tbox.classList.remove('done');
+    tmr = setInterval(() => { left = Math.max(0, left - 0.25); paintT(); if (left <= 0) stopT('Again'); }, 250);
   });
-  $('#tmin').addEventListener('click', () => { total += 60; left += 60; paintT(); });
+  $('#treset').addEventListener('click', resetT);
+  $$('.tpre button').forEach((b) => b.addEventListener('click', () => {
+    $$('.tpre button').forEach((x) => x.classList.toggle('on', x === b));
+    total = left = Number(b.dataset.m) * 60; resetT();
+  }));
 
   const ans = $('#ans');
   ans.addEventListener('click', () => { const on = ans.getAttribute('aria-pressed') !== 'true'; ans.setAttribute('aria-pressed', on); });

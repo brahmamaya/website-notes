@@ -470,3 +470,29 @@ html.has-pen,html.has-pen *{cursor:none!important}
 .spk{position:absolute;width:44px;height:44px;z-index:1;pointer-events:none;background:linear-gradient(#ffb703,#ffb703) center/3.5px 100% no-repeat,linear-gradient(#ffb703,#ffb703) center/100% 3.5px no-repeat;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
 .spk.s1{right:8%;top:42%}.spk.s2{right:14%;bottom:-1%;scale:.7}
 @media(max-width:800px){.wc{width:100%}.wc.right{align-self:auto}.swoop,.spk{display:none}.who{padding-top:110px}}
+
+
+/* ---- timer, better: presets, gradient ring with ticks, calm run state, last-10-seconds warning, time's up ---- */
+.board .timer{gap:0}
+.tpre{display:flex;align-items:center;gap:6px;margin:2px 0 4px;align-self:center}
+.tpre button{min-width:42px;height:34px;padding:0 12px;border:0;border-radius:999px;background:rgba(15,27,45,.06);color:var(--navy);font-weight:800;font-size:.95rem;cursor:pointer;transition:background .25s,color .25s,scale .25s var(--ease)}
+.tpre button:hover{background:rgba(13,148,136,.15)}.tpre button:active{scale:.92}
+.tpre button.on{background:var(--navy);color:#fff}
+.tpre span{color:var(--mut);font-weight:600;font-size:.9rem;margin-left:4px}
+.board .timer .ring{width:200px;height:200px;margin:8px auto 18px}
+.board .timer .ring svg{overflow:visible}
+.timer .tk{stroke:rgba(15,27,45,.28);stroke-width:2.6;stroke-dasharray:.16 .84;stroke-linecap:butt}
+.timer .bgc{stroke:rgba(15,27,45,.08);stroke-width:9}
+.timer .fgc{stroke:url(#tgrad);stroke-width:9}
+.board .timer .ring b{font-size:4rem;transition:color .4s,scale .3s var(--ease)}
+.timer .ring em{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-family:var(--hand);font-weight:700;font-size:1.5rem;color:#e0482f;font-style:normal;opacity:0;transition:opacity .3s}
+.timer.done .ring em{opacity:1}
+.timer.run .ring{animation:tbreath 2s ease-in-out infinite}
+@keyframes tbreath{50%{scale:1.025}}
+.timer.low .fgc{stroke:#ef4444}.timer.low .ring b{color:#dc2626;animation:tpulse 1s ease-in-out infinite}
+@keyframes tpulse{50%{scale:1.1}}
+.timer.done .fgc{stroke:#ef4444}.timer.done .ring{animation:tring .7s var(--ease) 2}
+@keyframes tring{20%{rotate:-6deg}40%{rotate:6deg}60%{rotate:-4deg}80%{rotate:3deg}}
+.board .timer .tb{gap:12px;align-items:center}
+.board .timer #tgo{min-width:120px;height:46px;font-size:1.05rem}
+@media(prefers-reduced-motion:reduce){.timer.run .ring,.timer.low .ring b,.timer.done .ring{animation:none}}
