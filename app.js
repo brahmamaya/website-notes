@@ -91,7 +91,7 @@
     highlighter: (c) => `<rect x="2" y="34" width="18" height="66" fill="url(#pb-bar)"/><path d="M2 34 C2 29 4 25 4.5 23 H17.5 C18 25 20 29 20 34Z" fill="url(#pb-bar)"/>${ptint('M5.4 23 V12 L16.6 6 V23Z', c, 0.92)}${pring(50, 9, c)}`,
   };
   const ERASER = '<path d="M3 30 C3 24 6 20 11 20 C16 20 19 24 19 30 V100 H3Z" fill="#f4f6f9" stroke="#cbd2dc" stroke-width=".6"/><path d="M3 30 C3 24 6 20 11 20 C16 20 19 24 19 30 V46 H3Z" fill="#fda4af"/><path d="M3 30 C3 24 6 20 11 20 C16 20 19 24 19 30 V46 H3Z" fill="url(#pb-shine)"/>';
-  const penSvg = (k, c) => `<svg viewBox="0 0 22 66" aria-hidden="true">${k === 'eraser' ? ERASER : DRAW[k](c)}</svg>`;
+  const penSvg = (k, c, h = 66) => `<svg viewBox="0 0 22 ${h}" aria-hidden="true">${k === 'eraser' ? ERASER : DRAW[k](c)}</svg>`;
   const LABEL = { pen: 'Pen', fineliner: 'Fineliner', pencil: 'Pencil', crayon: 'Crayon', marker: 'Marker', fountain: 'Fountain pen', watercolor: 'Watercolour', brush: 'Brush', calligraphy: 'Calligraphy', highlighter: 'Highlighter', eraser: 'Eraser' };
   const tpens = $('#pens');
   const drawTray = () => {
@@ -171,21 +171,23 @@
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 
   const tray = $('#pen');
+  const setCursorPen = () => { if (window.__penCursor) window.__penCursor(tool, color || DEF[tool] || '#0f1b2d'); };
   const clearAll = () => { for (const [c, x] of [[cv, ctx], [hv, hctx]]) { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.restore(); } };
   const setTool = (t) => {
     tool = t; cv.classList.add('live'); cv.style.cursor = t === 'eraser' ? 'cell' : 'crosshair';
     $$('.pn', tray).forEach((p) => p.classList.toggle('on', p.dataset.tool === t));
+    setCursorPen();
   };
   tray.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.tool) setTool(b.dataset.tool);
-    else if (b.dataset.c) { color = b.dataset.c; $$('.sw', tray).forEach((s) => s.classList.toggle('on', s === b)); if (tool === 'eraser') setTool('fountain'); cv.classList.add('live'); drawTray(); }
+    else if (b.dataset.c) { color = b.dataset.c; $$('.sw', tray).forEach((s) => s.classList.toggle('on', s === b)); if (tool === 'eraser') setTool('fountain'); cv.classList.add('live'); drawTray(); setCursorPen(); }
     else if (b.id === 'undo') { strokes.pop(); clearAll(); replay(); }
     else if (b.id === 'clear') { strokes.length = 0; clearAll(); }
   });
   $('#cpick').addEventListener('input', (e) => {
     color = e.target.value; $$('.sw', tray).forEach((s) => s.classList.remove('on')); $('.wheel', tray).classList.add('on');
-    $('.wheel', tray).style.background = color; if (tool === 'eraser') setTool('fountain'); drawTray();
+    $('.wheel', tray).style.background = color; if (tool === 'eraser') setTool('fountain'); drawTray(); setCursorPen();
   });
 
   /* ---------- plus chip throws sparkles; tool chip takes turns ---------- */
@@ -234,6 +236,63 @@
 
   const zs = $('#zsvg'), zr = $('#zoom');
   zr.addEventListener('input', () => { zs.style.transform = `scale(${zr.value})`; });
+
+
+  /* ---------- the pen cursor: your arrow turns into the pen you picked ---------- */
+  const pcur = $('#cursor');
+  if (pcur && matchMedia('(pointer: fine)').matches) {
+    const tilt = $('.tilt', pcur);
+    const setPen = (kind, c) => { tilt.innerHTML = penSvg(kind, c, 100); };
+    window.__penCursor = setPen;
+    setPen(tool, color || DEF[tool]);
+    let px = 0, py = 0, vx = 0, raf = 0, ang = 26;
+    const place = () => {
+      raf = 0;
+      pcur.style.transform = `translate(${px}px,${py}px)`;
+      ang += ((26 + Math.max(-16, Math.min(16, vx * 0.7))) - ang) * 0.25; vx *= 0.8;
+      pcur.style.setProperty('--tilt', ang.toFixed(1) + 'deg');
+      if (Math.abs(vx) > 0.3) raf = requestAnimationFrame(place);
+    };
+    const HOT = 'a,button,summary,label,input,.step,[role=button]';
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      vx = e.clientX - px; px = e.clientX; py = e.clientY;
+      if (!pcur.classList.contains('show')) { pcur.classList.add('show'); document.documentElement.classList.add('has-pen'); }
+      if (!raf) raf = requestAnimationFrame(place);
+    }, { passive: true });
+    addEventListener('pointerover', (e) => pcur.classList.toggle('hot', !!(e.target.closest && e.target.closest(HOT))), { passive: true });
+    addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      pcur.classList.add('down');
+      if (!reduce && !e.target.closest('#paper')) {            // a small ink dot where you tap (the hero paper draws real ink)
+        const d = document.createElement('i'); d.className = 'dotink'; d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
+        d.style.background = color || DEF[tool] || '#0f1b2d'; document.body.appendChild(d);
+        d.animate([{ transform: 'scale(.3)', opacity: .9 }, { transform: 'scale(2.6)', opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => d.remove();
+      }
+    }, { passive: true });
+    addEventListener('pointerup', () => pcur.classList.remove('down'), { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { pcur.classList.remove('show'); document.documentElement.classList.remove('has-pen'); });
+  }
+
+  /* ---------- page flow: hero writes again when you come back, nav and address follow the page ---------- */
+  const heroEl = $('.hero');
+  let away = false;
+  new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.intersectionRatio < 0.12) away = true;
+    else if (e.intersectionRatio > 0.8 && away) {
+      away = false; heroEl.classList.add('restart'); void heroEl.offsetWidth; heroEl.classList.remove('restart');
+    }
+  }), { threshold: [0, 0.12, 0.8, 1] }).observe(heroEl);
+
+  const links = $$('.nav nav a');
+  const secs = ['top', 'tour', 'subjects', 'classroom', 'private', 'download', 'faq'].map((id) => document.getElementById(id)).filter(Boolean);
+  const navIO = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const id = e.target.id;
+    links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+    try { history.replaceState(null, '', id === 'top' ? location.pathname + location.search : '#' + id); } catch (err) {}
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach((s2) => navIO.observe(s2));
 
   /* ---------- small parallax on the notes (transform only) ---------- */
   if (!reduce && !coarse) {

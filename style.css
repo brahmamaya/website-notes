@@ -336,3 +336,32 @@ main{overflow-x:clip}
 .pn svg{width:34px}
 .dots{align-self:center;margin:0}
 @media(max-width:560px){.tray{height:112px;gap:8px}.pens{height:96px}.pn{width:30px;height:96px}.pn svg{width:28px}}
+
+/* flow: hero stays underneath, every next page slides over it */
+.hero{position:sticky;top:0;z-index:0}
+main>section:not(.hero){z-index:1}
+.strip{z-index:2}
+.tour{box-shadow:0 -26px 36px -26px rgba(15,27,45,.35)}
+.subjects,.classroom,.private,.download,.faq{border-radius:44px 44px 0 0;margin-top:-44px;box-shadow:0 -22px 34px -26px rgba(15,27,45,.28)}
+.subjects{padding-top:150px}.classroom{padding-top:130px}.private{padding-top:130px}.download{padding-top:120px}.faq{padding-top:100px}
+@supports (animation-timeline: scroll()){
+  .hero{animation:heroaway linear both;animation-timeline:scroll(root);animation-range:0 95vh}
+  @keyframes heroaway{to{opacity:.3;scale:.93;translate:0 -3vh}}
+}
+.hero.restart *{animation:none!important}
+.nav nav a.on{background:rgba(13,148,136,.13);color:var(--teal-d)}
+
+/* the mouse arrow becomes your pen */
+.cursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;will-change:transform;transition:opacity .25s}
+.cursor.show{opacity:1}
+.cursor .tilt{position:absolute;left:-9px;top:-72px;width:18px;height:72px;transform-origin:50% 100%;rotate:var(--tilt,26deg);transition:scale .25s var(--ease),translate .2s var(--ease);filter:drop-shadow(1px 3px 2px rgba(15,27,45,.35))}
+.cursor .tilt svg{display:block;width:18px;height:72px;overflow:visible;rotate:180deg}
+.cursor .ring{position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;border:2.5px solid var(--navy);opacity:0;scale:.4;transition:opacity .2s,scale .3s var(--ease)}
+.cursor.hot .tilt{scale:1.14}
+.cursor.hot .ring{opacity:.5;scale:1}
+.cursor.down .tilt{translate:1px 3px;scale:.94}
+.cursor.down .ring{opacity:.7;scale:.7}
+html.has-pen,html.has-pen *{cursor:none!important}
+.dotink{position:fixed;z-index:9998;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;pointer-events:none}
+@media(pointer:coarse){.cursor{display:none}}
+@media(prefers-reduced-motion:reduce){.hero{animation:none!important}}
