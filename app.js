@@ -214,15 +214,24 @@
   }
 
   /* ---------- classroom demos (all local, nothing is sent anywhere) ---------- */
-  const votes = [1, 4, 1, 0];
+  const votes = [1, 4, 1, 0], pbtn = $$('#poll .opts button'), ptot = $('#ptot');
   const paintPoll = () => {
-    const tot = votes.reduce((a, b) => a + b, 0) || 1;
-    $$('#poll .opts button').forEach((b, i) => {
-      $('u', b).style.transform = `scaleX(${votes[i] / tot})`; $('em', b).textContent = votes[i];
+    const tot = votes.reduce((x, y) => x + y, 0), max = Math.max(...votes);
+    pbtn.forEach((b, k) => {
+      const share = tot ? votes[k] / tot : 0;
+      $('u', b).style.transform = `scaleX(${share})`; $('em', b).textContent = Math.round(share * 100) + '%';
+      b.classList.toggle('top', tot > 0 && votes[k] === max);
     });
+    ptot.textContent = tot + (tot === 1 ? ' vote' : ' votes');
   };
-  $('#poll .opts').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { votes[+b.dataset.k]++; paintPoll(); } });
+  const vote = (k) => { votes[k]++; paintPoll(); const b = pbtn[k]; b.classList.remove('vp'); void b.offsetWidth; b.classList.add('vp'); };
+  $('#poll .opts').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) vote(+b.dataset.k); });
   $('#pollreset').addEventListener('click', () => { votes.fill(0); paintPoll(); });
+  let crowd = null; const cbtn = $('#pollclass');
+  cbtn.addEventListener('click', () => {
+    if (crowd) return; let n = 0; cbtn.disabled = true;
+    crowd = setInterval(() => { const r = Math.random(); vote(r < 0.12 ? 0 : r < 0.55 ? 1 : r < 0.82 ? 2 : 3); if (++n >= 16) { clearInterval(crowd); crowd = null; cbtn.disabled = false; } }, 130);
+  });
   paintPoll();
 
   const ring = $('#ringfg'), tleft = $('#tleft'), tgo = $('#tgo'), tbox = $('#timer'), tmsg = $('#tmsg');
@@ -249,11 +258,23 @@
     total = left = Number(b.dataset.m) * 60; resetT();
   }));
 
-  const ans = $('#ans');
+  const ans = $('#ans'), tq = $('#tq'), tans = $('#tans');
+  const QA = [['12 \u00d7 12 = ?', '144'], ['7 \u00d7 8 = ?', '56'], ['15% of 200 = ?', '30'], ['\u221a81 = ?', '9'], ['25\u00b2 = ?', '625']];
+  let qi = 0;
   ans.addEventListener('click', () => { const on = ans.getAttribute('aria-pressed') !== 'true'; ans.setAttribute('aria-pressed', on); });
+  $('#tnext').addEventListener('click', () => {
+    ans.setAttribute('aria-pressed', 'false'); qi = (qi + 1) % QA.length;
+    tq.style.opacity = '0';
+    setTimeout(() => { tq.textContent = QA[qi][0]; tans.textContent = QA[qi][1]; tq.style.opacity = ''; }, 220);
+  });
 
-  const zs = $('#zsvg'), zr = $('#zoom');
-  zr.addEventListener('input', () => { zs.style.transform = `scale(${zr.value})`; });
+  const zs = $('#zsvg'), zp = $('#zpic'), zr = $('#zoom'), zo = $('#zout');
+  zr.addEventListener('input', () => {
+    const z = Number(zr.value);
+    zs.style.transform = `scale(${z})`; zp.style.transform = `scale(${z})`;
+    zp.style.filter = `blur(${((z - 1) * 0.75).toFixed(2)}px)`;
+    zo.textContent = z.toFixed(1).replace('.0', '') + '\u00d7';
+  });
 
 
   /* ---------- the pen cursor: your arrow turns into the pen you picked ---------- */
