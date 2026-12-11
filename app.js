@@ -300,7 +300,21 @@
     const notes = $$('.note, .doodle:not(.d-star)');
     addEventListener('pointermove', (e) => {
       const dx = (e.clientX / innerWidth - 0.5), dy = (e.clientY / innerHeight - 0.5);
-      notes.forEach((n, i) => { n.style.transform = `translate(${dx * (10 + i * 4)}px, ${dy * (10 + i * 4)}px)`; });
+      notes.forEach((n, i) => { n.style.setProperty('--mx', (dx * (10 + i * 4)).toFixed(1) + 'px'); n.style.setProperty('--my', (dy * (10 + i * 4)).toFixed(1) + 'px'); });
     }, { passive: true });
   }
+
+  /* ---------- hero parts slide out to the sides while you scroll down ---------- */
+  (() => {
+    const hero = $('.hero'), navEl = $('#nav'); if (!hero) return;
+    let t = 0, last = -1;
+    const run = () => {
+      t = 0; const y = scrollY;
+      navEl.classList.toggle('solid', y > 60);
+      const hp = reduce ? 0 : Math.max(0, Math.min(1, y / (innerHeight * 0.62)));
+      if (hp !== last) { last = hp; hero.style.setProperty('--hp', hp.toFixed(3)); }
+    };
+    addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(run); }, { passive: true });
+    run();
+  })();
 })();
