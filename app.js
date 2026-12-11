@@ -351,7 +351,7 @@
       t = 0; const y = scrollY;
       navEl.classList.toggle('solid', y > 60);
       const hp = reduce ? 0 : Math.max(0, Math.min(1, y / (innerHeight * 0.62)));
-      if (hp !== last) { last = hp; hero.style.setProperty('--hp', hp.toFixed(3)); hero.style.setProperty('--hg', Math.max(0, Math.min(1, (hp - 0.3) / 0.7)).toFixed(3)); }
+      if (hp !== last) { last = hp; hero.style.setProperty('--hp', hp.toFixed(3)); }
     };
     addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(run); }, { passive: true });
     run();
