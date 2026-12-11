@@ -317,4 +317,48 @@
     addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(run); }, { passive: true });
     run();
   })();
+
+  /* ---------- cards lean toward the pointer, buttons lean toward it a little (desktop only) ---------- */
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    $$('.card, .demo, .ticket:not(.soon)').forEach((el) => {
+      let f = 0, rx = 0, ry = 0;
+      const set = () => { f = 0; el.style.setProperty('--rx', rx.toFixed(2) + 'deg'); el.style.setProperty('--ry', ry.toFixed(2) + 'deg'); };
+      el.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || !el.classList.contains('in') && !el.classList.contains('ticket')) return;
+        el.classList.add('ready');
+        const r = el.getBoundingClientRect();
+        ry = ((e.clientX - r.left) / r.width - 0.5) * 9; rx = -((e.clientY - r.top) / r.height - 0.5) * 7;
+        if (!f) f = requestAnimationFrame(set);
+      }, { passive: true });
+      el.addEventListener('pointerleave', () => { rx = ry = 0; if (!f) f = requestAnimationFrame(set); });
+    });
+    $$('.store.play, .btn-primary, .ticket:not(.soon) b').forEach((el) => {
+      el.classList.add('mag');
+      let tx = 0, ty = 0, cx = 0, cy = 0, run = 0;
+      const tick = () => {
+        cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+        el.style.translate = cx.toFixed(2) + 'px ' + cy.toFixed(2) + 'px';
+        if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) run = requestAnimationFrame(tick); else run = 0;
+      };
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        tx = (e.clientX - r.left - r.width / 2) * 0.22; ty = (e.clientY - r.top - r.height / 2) * 0.3;
+        if (!run) run = requestAnimationFrame(tick);
+      }, { passive: true });
+      el.addEventListener('pointerleave', () => { tx = ty = 0; if (!run) run = requestAnimationFrame(tick); });
+    });
+  }
+
+  /* ---------- top progress line and back-to-top ---------- */
+  (() => {
+    const prog = $('#prog'), tt = $('#totop'); let t = 0;
+    const run = () => {
+      t = 0; const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      if (prog) prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+      if (tt) tt.classList.toggle('show', y > 800);
+    };
+    addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(run); }, { passive: true });
+    if (tt) tt.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+    run();
+  })();
 })();

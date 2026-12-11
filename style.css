@@ -401,3 +401,27 @@ html.has-pen,html.has-pen *{cursor:none!important}
 .hero .plus{translate:calc(var(--hp) * -120%) 0;opacity:calc(1 - var(--hp) * 1.4)}
 .hero .chip{translate:calc(var(--hp) * 130%) 0;opacity:calc(1 - var(--hp) * 1.4)}
 .hero .tray{translate:0 calc(var(--hp) * 150%);opacity:calc(1 - var(--hp) * 1.5)}
+
+
+/* ---- more alive, still smooth: cards fly in from the sides, tilt toward the pointer, FAQ opens softly ---- */
+:root{interpolate-size:allow-keywords}
+.cards .card.reveal:nth-child(1){transform:translate(-90px,26px)}
+.cards .card.reveal:nth-child(2){transform:translateY(70px)}
+.cards .card.reveal:nth-child(3){transform:translate(90px,26px)}
+.board .demo.reveal:nth-child(odd){transform:translate(-56px,26px)}
+.board .demo.reveal:nth-child(even){transform:translate(56px,26px)}
+.cards .card.reveal.in,.board .demo.reveal.in,.ticket{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.cards .card.reveal.in:hover,.ticket:hover{transform:perspective(900px) translateY(-10px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.ticket.soon:hover{transform:perspective(900px)}
+.card.ready,.demo.ready,.ticket.ready{transition:transform .22s var(--ease),box-shadow .3s,opacity .3s}
+.mag{will-change:translate}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#0d9488,#ffb703,#ff8fc7);pointer-events:none}
+.totop{position:fixed;right:22px;bottom:22px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--navy);display:grid;place-items:center;box-shadow:0 10px 26px -10px rgba(15,27,45,.5);opacity:0;translate:0 14px;pointer-events:none;transition:opacity .35s var(--ease),translate .35s var(--ease),scale .25s var(--ease)}
+.totop.show{opacity:1;translate:0 0;pointer-events:auto}
+.totop:hover{scale:1.06}.totop:active{scale:.92}
+@supports selector(::details-content){
+  .qa details::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .45s var(--ease),opacity .35s,content-visibility .45s allow-discrete}
+  .qa details[open]::details-content{block-size:auto;opacity:1}
+}
+@media(pointer:coarse){.cards .card.reveal.in:hover,.ticket:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.cards .card.reveal,.board .demo.reveal{transform:none}}
