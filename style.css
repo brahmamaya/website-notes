@@ -654,3 +654,6 @@ body{background:#fff}
 .wbob svg{transform:rotate(36deg) scale(2.1)}
 @keyframes wbob{from{translate:-.03em -.3em}to{translate:.03em .22em}}
 .ribbon path{animation-delay:4.2s}
+
+/* top bar turns white once you scroll (over the notebook tour it stays clear of the paper colour) */
+.nav.solid{background:rgba(255,255,255,.94);box-shadow:0 1px 0 rgba(15,27,45,.07),0 8px 20px -14px rgba(15,27,45,.25)}
