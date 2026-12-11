@@ -202,8 +202,16 @@
       d.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * k}px,${Math.sin(a) * k}px) scale(.2)`, opacity: 0 }], { duration: 700 + Math.random() * 400, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => d.remove();
     }
   });
-  const chips = $$('.chip i'); let ci = 0;
-  if (chips.length) setInterval(() => { chips[ci].classList.remove('on'); ci = (ci + 1) % chips.length; chips[ci].classList.add('on'); }, 1700);
+  const chips = $$('.chip .ci'), hl = $('.chip .hl'), cap = $('.chip .cap'); let ci = 0, hold = 0;
+  const pick = (n) => {
+    ci = n; chips.forEach((b, k) => b.classList.toggle('on', k === n));
+    if (hl) hl.style.setProperty('--x', chips[n].offsetLeft - 8 + 'px');
+    if (cap) { cap.classList.add('sw'); setTimeout(() => { cap.textContent = chips[n].dataset.n; cap.classList.remove('sw'); }, 160); }
+  };
+  if (chips.length) {
+    chips.forEach((b, k) => { b.addEventListener('click', () => { hold = Date.now() + 7000; pick(k); }); b.addEventListener('pointerenter', () => { hold = Date.now() + 4000; }); });
+    setInterval(() => { if (!reduce && Date.now() > hold && !document.hidden) pick((ci + 1) % chips.length); }, 2000);
+  }
 
   /* ---------- classroom demos (all local, nothing is sent anywhere) ---------- */
   const votes = [1, 4, 1, 0];

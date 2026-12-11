@@ -60,12 +60,14 @@
   <!-- left: a plus chip that throws sparkles -->
   <button class="plus" id="plus" type="button" aria-label="Sparkle"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg></button>
   <!-- right: floating tool chip, tools take turns -->
-  <div class="chip" aria-hidden="true">
-    <i class="on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c4-9 6 3 9-5s4 2 9-5"/></svg></i>
-    <i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M12 6v13M9 19h6"/></svg></i>
-    <i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20C7 6 17 6 19 20"/></svg></i>
-    <i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><circle cx="17" cy="7" r="4"/><path d="M12 21l5-8 5 8z"/></svg></i>
-    <i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l3-12 5 8 4-6 4 10z"/></svg></i>
+  <div class="chip" role="toolbar" aria-label="Some of the tools inside the app">
+    <i class="hl" aria-hidden="true"></i>
+    <button type="button" class="ci on" data-n="Pen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button>
+    <button type="button" class="ci" data-n="Text"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg></button>
+    <button type="button" class="ci" data-n="Protractor"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M4.5 19a7.5 7.5 0 0 1 15 0M12 19v-4M7 19l.8-2.2M17 19l-.8-2.2"/></svg></button>
+    <button type="button" class="ci" data-n="Shapes"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.6"/><circle cx="17" cy="7" r="4"/><path d="M12 21l5-8 5 8z"/></svg></button>
+    <button type="button" class="ci" data-n="Ruler"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.6"/><path d="M6.5 8v3M10.5 8v4M14.5 8v3M18.5 8v4"/></svg></button>
+    <span class="cap" aria-live="polite">Pen</span>
   </div>
 
   <div class="note note-1" aria-hidden="true"><i class="tape"></i><p>Lesson plan</p><p class="s">1. warm-up  2. new idea  3. quiz</p></div>
@@ -126,10 +128,10 @@
       <div class="sheet"><i class="tp t1"></i><i class="tp t2"></i></div>
       <div class="scenes" id="scenes">
         <div class="scene on" data-i="0">
-          <img class="cut" style="--x:1%;--y:3%;--w:76%;--r:-2deg;--z:1;--i:0" src="img/cut/page-notes.webp" alt="" width="1000" height="622">
-          <img class="cut" style="--x:-1%;--y:80%;--w:52%;--r:0deg;--z:2.2;--i:1" src="img/cut/tools-left.webp" alt="" width="720" height="82">
-          <img class="cut" style="--x:54%;--y:88%;--w:46%;--r:1.5deg;--z:2.6;--i:2" src="img/cut/tools-right.webp" alt="" width="720" height="80">
-          <p class="ann" style="--x:62%;--y:12%;--r:4deg;--i:3">pens, colours, undo<br>always one tap away<svg viewBox="0 0 60 50"><path d="M50 4C40 30 25 40 8 44m0 0l12-12m-12 12l16 4" pathLength="1"/></svg></p>
+          <img class="cut" style="--x:3%;--y:1%;--w:94%;--r:-1.5deg;--z:1;--i:0" src="img/cut/page-notes.webp" alt="" width="1000" height="622">
+          <img class="cut" style="--x:1%;--y:71%;--w:62%;--r:-1deg;--z:2.2;--i:1" src="img/cut/tools-left.webp" alt="" width="720" height="82">
+          <img class="cut" style="--x:40%;--y:85%;--w:58%;--r:1deg;--z:2.6;--i:2" src="img/cut/tools-right.webp" alt="" width="720" height="80">
+          <p class="ann" style="--x:62%;--y:68%;--r:3deg;--i:3">pens, colours, undo<br>always one tap away<svg viewBox="0 0 60 50"><path d="M50 4C40 30 25 40 8 44m0 0l12-12m-12 12l16 4" pathLength="1"/></svg></p>
         </div>
         <div class="scene" data-i="1">
           <img class="cut" style="--x:0%;--y:4%;--w:98%;--r:1deg;--z:1;--i:0" src="img/cut/graph.webp" alt="" width="1500" height="941">
