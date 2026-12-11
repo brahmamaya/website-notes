@@ -583,3 +583,28 @@ body{overscroll-behavior-y:none}
 .wwd-i:hover .tile{transform:translateY(-4px)}
 @media(max-width:900px){.subjects{padding-top:110px}.subjects .wwd{grid-template-columns:1fr}.qm{font-size:7rem;top:-48px}}
 @media(max-width:560px){.wwd-i{gap:10px}.tile{border-radius:20px}}
+
+/* ---- calmer hero, closer to the reference: smaller name, props pushed out to the edges, lighter tray ---- */
+.word{font-size:clamp(3.8rem,11vw,8.6rem)}
+.hero .mark{font-size:clamp(1.6rem,3.2vw,2.5rem)}
+.note-1{top:auto;bottom:15%;left:2%;width:min(210px,19vw);padding:30px 22px 34px}
+.note-1 p{font-size:2.1rem}.note-1 .s{font-size:1.3rem}
+.note-2{right:2%;bottom:13%;width:min(215px,19vw);padding:32px 22px 22px}
+.note-2 .t{font-size:1.6rem}.note-2 ul{font-size:1.25rem}
+.chip{top:auto;bottom:38%;right:-34px;padding-right:44px}
+.plus{top:56%}
+.d-star{right:-8px;top:46%;width:64px}
+.d-spark{top:26%;right:7%}
+.tray{height:112px;gap:12px;padding:0 22px;bottom:58px}
+.pens{height:100px}
+.pn{width:30px;height:100px}
+.pn svg{width:28px}
+.dots{grid-template-columns:repeat(3,26px);gap:7px}.sw{width:26px;height:26px}
+.tray-l .mini{width:36px;height:36px}
+.chip{bottom:47%}
+@media(max-width:1150px){
+  .note-1{width:min(170px,17vw);left:1%;bottom:14%}.note-2{width:min(175px,17vw);right:1%;bottom:12%}
+  .note-1 p{font-size:1.8rem}.note-1 .s{font-size:1.1rem}.note-2 .t{font-size:1.4rem}.note-2 ul{font-size:1.05rem}
+  .tray-l{display:none}.tray{gap:8px;padding:0 18px}.dots{grid-template-columns:repeat(3,22px);gap:6px}.sw{width:22px;height:22px}
+}
+@media(max-width:1150px){.chip{bottom:36%}.chip .ci{width:46px;height:44px}.chip .hl{width:46px;height:44px}}
