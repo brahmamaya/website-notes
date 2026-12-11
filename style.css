@@ -559,3 +559,27 @@ body{overscroll-behavior-y:none}
 .pdfd .pgb i,.pdfd .pgb i:nth-child(n){display:block;flex:none;width:8px;height:8px;margin:0;border-radius:50%}
 .pdfd .pgb i:nth-child(1){background:#ff7a7a}.pdfd .pgb i:nth-child(2){background:#ffcf5a}.pdfd .pgb i:nth-child(3){background:#58d68d}
 .pdfd .pgb small{white-space:nowrap}
+
+
+/* ---- "What you can do": big bold heading with a soft quote mark, grey bullets, three tall rounded tiles ---- */
+.subjects{background:#fff;padding:140px clamp(20px,6vw,90px) 90px}
+.subjects .wwd{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.wwd-t{position:relative}
+.qm{position:absolute;left:-12px;top:-70px;font-family:var(--hand);font-weight:700;font-size:10rem;line-height:1;color:#e6dcfc;z-index:0;pointer-events:none}
+.fh{font-family:var(--f);font-weight:800;font-size:clamp(2.2rem,4.4vw,3.4rem);letter-spacing:-.025em;color:var(--navy);margin:0 0 26px;line-height:1.1;position:relative;z-index:1}
+.fl{margin:0;padding-left:22px;color:#5b6478;font-size:1.05rem;line-height:2;position:relative;z-index:1}
+.fl li{padding-left:6px;margin-bottom:10px}.fl li::marker{color:#6b7690}
+.faces{display:flex;margin-top:30px;padding-left:6px}
+.faces i{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1.7rem;margin-left:-12px;box-shadow:0 0 0 3px #fff;transition:transform .4s var(--ease)}
+.faces i:nth-child(1){background:#ffd6dc}.faces i:nth-child(2){background:#bdeee1}.faces i:nth-child(3){background:#ffe7a8}.faces i:nth-child(4){background:#e6d9ff;width:70px;height:70px;margin-top:-6px}
+.faces i:hover{transform:translateY(-6px) scale(1.06)}
+.wwd-i{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:center}
+.tile{margin:0;border-radius:30px;display:grid;place-items:center;overflow:hidden;box-shadow:0 22px 34px -24px rgba(15,27,45,.4);transition:transform .6s var(--ease)}
+.tile img{display:block;width:88%;height:auto;max-height:92%;object-fit:contain}
+.t1{aspect-ratio:3/5;background:#ffe3ea;translate:0 26px}
+.t2{aspect-ratio:3/5.6;background:#dff0ff}
+.t2 img{width:150%;max-width:none;rotate:-4deg}
+.t3{aspect-ratio:3/5;background:#fff0c4;translate:0 -18px}
+.wwd-i:hover .tile{transform:translateY(-4px)}
+@media(max-width:900px){.subjects{padding-top:110px}.subjects .wwd{grid-template-columns:1fr}.qm{font-size:7rem;top:-48px}}
+@media(max-width:560px){.wwd-i{gap:10px}.tile{border-radius:20px}}
