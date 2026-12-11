@@ -629,3 +629,15 @@ html{background:linear-gradient(#f2f0eb 50%,#17143f 50%)}
 /* ---- hero paper: clean white, dots kept ---- */
 .hero{background:radial-gradient(circle at 2px 2px,rgba(60,56,50,.2) 1.6px,transparent 2px) 0 0/29px 29px,#fff}
 html{background:linear-gradient(#fff 50%,#17143f 50%)}
+
+/* ---- a pencil glides in and writes the name, then lifts away (--wp goes 0 to 1) ---- */
+@property --wp{syntax:"<number>";inherits:true;initial-value:0}
+.word{animation:wprog 2.1s cubic-bezier(.45,.05,.3,1) .45s both}
+@keyframes wprog{from{--wp:0}to{--wp:1}}
+.word .ink{animation:none;clip-path:inset(-10% calc(100% - var(--wp) * 108%) -10% -4%)}
+.wpen{position:absolute;left:calc(var(--wp) * 108% - 4%);top:74%;width:0;height:0;z-index:3;pointer-events:none;animation:wpout 2.9s linear .45s both}
+.wbob{position:absolute;left:0;top:0;animation:wbob .26s ease-in-out 8 alternate .45s both}
+.wbob svg{position:absolute;left:-8.6px;top:-47.4px;transform-origin:8.6px 47.4px;transform:rotate(32deg) scale(2.3);filter:drop-shadow(2px 4px 3px rgba(0,0,0,.2))}
+@keyframes wbob{from{translate:0 -.06em}to{translate:.02em .09em}}
+@keyframes wpout{0%{opacity:0}5%{opacity:1}72%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-.5em}}
+@media(prefers-reduced-motion:reduce){.word{animation:none;--wp:1}.wpen{display:none}.word .ink{clip-path:none}}
