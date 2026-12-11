@@ -608,3 +608,13 @@ body{overscroll-behavior-y:none}
   .tray-l{display:none}.tray{gap:8px;padding:0 18px}.dots{grid-template-columns:repeat(3,22px);gap:6px}.sw{width:22px;height:22px}
 }
 @media(max-width:1150px){.chip{bottom:36%}.chip .ci{width:46px;height:44px}.chip .hl{width:46px;height:44px}}
+
+/* ---- like Freenotes: parts glide toward the centre (behind the title) while the sheet rises, then the title ghosts ---- */
+.hero{--hg:0}
+.hero .note,.hero .doodle{transform:translate(calc(var(--mx,0px) + var(--hp) * var(--in,0vw)),var(--my,0px));opacity:calc(1 - var(--hg) * 1.1)}
+.note-1{--in:20vw}.note-2{--in:-20vw}.d-star{--in:-12vw}.d-spark{--in:-10vw}
+.hero .plus{translate:calc(var(--hp) * 18vw) 0;opacity:calc(1 - var(--hg) * 1.1)}
+.hero .chip{translate:calc(var(--hp) * -34vw) 0;opacity:calc(1 - var(--hg) * 1.1)}
+.hero .tray{translate:calc(var(--hp) * -12vw) 0;opacity:calc(1 - var(--hg) * 1.1)}
+.hero .hero-in{opacity:calc(1 - var(--hg) * .62);filter:saturate(calc(1 - var(--hg) * .6))}
+@media(prefers-reduced-motion:reduce){.hero .hero-in{opacity:1;filter:none}}
