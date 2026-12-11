@@ -365,3 +365,10 @@ html.has-pen,html.has-pen *{cursor:none!important}
 .dotink{position:fixed;z-index:9998;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;pointer-events:none}
 @media(pointer:coarse){.cursor{display:none}}
 @media(prefers-reduced-motion:reduce){.hero{animation:none!important}}
+
+/* ---- calmer hero: fewer things, more air (like the reference) ---- */
+.hero .lead,.note-3,.d-hash,.d-rays,.d-dots,.trynote{display:none}
+.note-1{top:44%;width:min(230px,19vw)}
+.note-2{bottom:22%;width:min(240px,20vw)}
+.chip{top:40%}
+.hero .mark{margin-bottom:30px}
