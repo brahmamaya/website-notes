@@ -625,3 +625,7 @@ html{background:linear-gradient(#f2f0eb 50%,#17143f 50%)}
 .store.soon{cursor:default}
 .store.soon::after{right:-8px;top:-12px;font-size:1.2rem}
 .cta{gap:12px}
+
+/* ---- hero paper: clean white, dots kept ---- */
+.hero{background:radial-gradient(circle at 2px 2px,rgba(60,56,50,.2) 1.6px,transparent 2px) 0 0/29px 29px,#fff}
+html{background:linear-gradient(#fff 50%,#17143f 50%)}
