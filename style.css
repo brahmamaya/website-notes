@@ -641,3 +641,8 @@ html{background:linear-gradient(#fff 50%,#17143f 50%)}
 @keyframes wbob{from{translate:0 -.06em}to{translate:.02em .09em}}
 @keyframes wpout{0%{opacity:0}5%{opacity:1}72%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-.5em}}
 @media(prefers-reduced-motion:reduce){.word{animation:none;--wp:1}.wpen{display:none}.word .ink{clip-path:none}}
+
+/* ---- every sheet after the notebook tour is clean white ---- */
+.who,.classroom,.private,.download,.faq,.subjects{background:#fff}
+html{background:linear-gradient(#fff 50%,#17143f 50%)}
+body{background:#fff}
