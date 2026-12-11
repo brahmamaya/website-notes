@@ -242,14 +242,15 @@
   const pcur = $('#cursor');
   if (pcur && matchMedia('(pointer: fine)').matches) {
     const tilt = $('.tilt', pcur);
-    const setPen = (kind, c) => { tilt.innerHTML = penSvg(kind, c, 100); };
+    const PENCIL = '<svg viewBox="0 0 16 48" width="16" height="48" overflow="visible"><rect x="1" y="0" width="14" height="7" rx="2.5" fill="#f19aa6"/><rect x="1" y="6" width="14" height="4" fill="#c9ccd2"/><rect x="1" y="10" width="14" height="25" fill="#f6b81c"/><rect x="1" y="10" width="4.5" height="25" fill="#fbd45a"/><rect x="11" y="10" width="4" height="25" fill="#d9960c"/><path d="M1 35h14L8.6 47.4Q8 48.4 7.4 47.4z" fill="#f2d3a4"/><path d="M5.2 42.2h5.6L8.6 47.4Q8 48.4 7.4 47.4z" fill="#2b2f3a"/></svg>';
+    const setPen = () => { tilt.innerHTML = PENCIL; };
     window.__penCursor = setPen;
     setPen(tool, color || DEF[tool]);
-    let px = 0, py = 0, vx = 0, raf = 0, ang = 26;
+    let px = 0, py = 0, vx = 0, raf = 0, ang = 38;
     const place = () => {
       raf = 0;
       pcur.style.transform = `translate(${px}px,${py}px)`;
-      ang += ((26 + Math.max(-16, Math.min(16, vx * 0.7))) - ang) * 0.25; vx *= 0.8;
+      ang += ((38 + Math.max(-12, Math.min(12, vx * 0.5))) - ang) * 0.25; vx *= 0.8;
       pcur.style.setProperty('--tilt', ang.toFixed(1) + 'deg');
       if (Math.abs(vx) > 0.3) raf = requestAnimationFrame(place);
     };

@@ -354,10 +354,10 @@ main>section:not(.hero){z-index:1}
 /* the mouse arrow becomes your pen */
 .cursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;will-change:transform;transition:opacity .25s}
 .cursor.show{opacity:1}
-.cursor .tilt{position:absolute;left:-9px;top:-72px;width:18px;height:72px;transform-origin:50% 100%;rotate:var(--tilt,26deg);transition:scale .25s var(--ease),translate .2s var(--ease);filter:drop-shadow(1px 3px 2px rgba(15,27,45,.35))}
-.cursor .tilt svg{display:block;width:18px;height:72px;overflow:visible;rotate:180deg}
-.cursor .ring{position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;border:2.5px solid var(--navy);opacity:0;scale:.4;transition:opacity .2s,scale .3s var(--ease)}
-.cursor.hot .tilt{scale:1.14}
+.cursor .tilt{position:absolute;left:-8px;top:-48px;width:16px;height:48px;transform-origin:50% 100%;rotate:var(--tilt,26deg);transition:scale .25s var(--ease),translate .2s var(--ease);filter:drop-shadow(1px 2px 1.5px rgba(15,27,45,.3))}
+.cursor .tilt svg{display:block;width:16px;height:48px;overflow:visible}
+.cursor .ring{display:none;position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;border:2.5px solid var(--navy);opacity:0;scale:.4;transition:opacity .2s,scale .3s var(--ease)}
+.cursor.hot .tilt{scale:1.15}
 .cursor.hot .ring{opacity:.5;scale:1}
 .cursor.down .tilt{translate:1px 3px;scale:.94}
 .cursor.down .ring{opacity:.7;scale:.7}
