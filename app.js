@@ -41,8 +41,12 @@
   const phones = ['img/phone-2-graph.webp', 'img/phone-2-graph.webp', 'img/phone-3-calculator.webp', 'img/phone-3-calculator.webp', 'img/phone-2-graph.webp'];
   const show = (i) => {
     steps.forEach((s, k) => s.classList.toggle('on', k === i));
-    shots.forEach((s, k) => s.classList.toggle('on', k === i));
+    shots.forEach((s, k) => {
+      if (s.classList.contains('on') && k !== i && !reduce) { s.classList.add('out'); setTimeout(() => s.classList.remove('out'), 320); }
+      s.classList.toggle('on', k === i);
+    });
     bar.style.strokeDashoffset = String(1 - (i + 1) / steps.length);
+    $$('.sdots i').forEach((d, k) => d.classList.toggle('on', k === i));
   };
   const so = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) show(+e.target.dataset.i);
@@ -340,6 +344,22 @@
     addEventListener('pointermove', (e) => {
       const dx = (e.clientX / innerWidth - 0.5), dy = (e.clientY / innerHeight - 0.5);
       notes.forEach((n, i) => { n.style.setProperty('--mx', (dx * (10 + i * 4)).toFixed(1) + 'px'); n.style.setProperty('--my', (dy * (10 + i * 4)).toFixed(1) + 'px'); });
+    }, { passive: true });
+  }
+
+  /* ---------- a little burst of stars where you click (cheap: opacity and transform only) ---------- */
+  if (!reduce) {
+    const cols = ['#ff8fc7', '#ffc83d', '#34d3a0', '#7c5cff', '#ff6b4a'];
+    addEventListener('pointerdown', (e) => {
+      if (e.target.closest('canvas, input, textarea, select')) return;
+      for (let k = 0; k < 6; k++) {
+        const s = document.createElement('i');
+        s.className = 'burst';
+        const a = (k / 6) * Math.PI * 2 + Math.random() * 0.6, d = 26 + Math.random() * 22;
+        s.style.cssText = 'left:' + e.clientX + 'px;top:' + e.clientY + 'px;--dx:' + (Math.cos(a) * d).toFixed(1) + 'px;--dy:' + (Math.sin(a) * d).toFixed(1) + 'px;background:' + cols[k % cols.length];
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 700);
+      }
     }, { passive: true });
   }
 

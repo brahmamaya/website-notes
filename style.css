@@ -657,3 +657,35 @@ body{background:#fff}
 
 /* top bar turns white once you scroll (over the notebook tour it stays clear of the paper colour) */
 .nav.solid{background:rgba(255,255,255,.94);box-shadow:0 1px 0 rgba(15,27,45,.07),0 8px 20px -14px rgba(15,27,45,.25)}
+
+/* ---- headings: each section marks its title differently, like real notes ---- */
+.who h2.hand .under,.download h2.hand .under{display:none}
+.who h2.hand span,.download h2.hand span{padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.who h2.hand span{background:linear-gradient(transparent 56%,#ffe28a 56% 90%,transparent 90%)}
+.download h2.hand span{background:linear-gradient(transparent 56%,#bdeedc 56% 90%,transparent 90%)}
+.classroom h2.hand .under path{stroke:#1fb89a}
+.circ{position:absolute;left:-14%;top:-18%;width:128%;height:140%;overflow:visible;pointer-events:none}
+.circ path{fill:none;stroke:#ff8fc7;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;transition:stroke-dashoffset 1.3s var(--ease) .3s}
+.in .circ path,.circ.in path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.circ path{stroke-dashoffset:0}}
+
+/* ---- small handmade touches: washi tape on the classroom cards, a thank-you in the footer ---- */
+.demo::before{content:"";position:absolute;top:-12px;left:50%;width:86px;height:24px;translate:-50% 0;rotate:-3deg;background:rgba(170,205,255,.78);box-shadow:0 1px 2px rgba(15,27,45,.12);pointer-events:none;z-index:2}
+.demo:nth-child(even)::before{background:rgba(255,196,214,.8);rotate:2.5deg}
+.demo:nth-child(3n)::before{background:rgba(255,226,138,.85)}
+.thanks{font-family:var(--hand);font-weight:700;font-size:1.7rem;color:#ffe28a;rotate:-2deg;display:flex;align-items:center;gap:8px;margin:6px 0 2px!important}
+.thanks svg{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.thanks svg{animation:none}}
+
+/* ---- click burst ---- */
+.burst{position:fixed;width:9px;height:9px;border-radius:3px;translate:-50% -50%;pointer-events:none;z-index:200;animation:burst .65s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes burst{from{opacity:1;transform:translate(0,0) rotate(0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.2)}}
+
+/* ---- tour: the old screen lifts away, the new one arrives; side dots show where you are ---- */
+.scene.out .cut,.scene.out .ann{animation:cutout .3s ease-in forwards}
+@keyframes cutout{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-22px) scale(.97)}}
+.sdots{position:absolute;right:-34px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:10px;z-index:3}
+.sdots i{width:9px;height:9px;border-radius:50%;background:rgba(15,27,45,.22);transition:transform .35s var(--ease),background .3s,height .35s var(--ease)}
+.sdots i.on{background:var(--navy);height:26px;border-radius:6px}
+@media(max-width:1180px){.sdots{display:none}}
