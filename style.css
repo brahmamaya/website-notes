@@ -447,3 +447,26 @@ html.has-pen,html.has-pen *{cursor:none!important}
 .card .art{transition:transform .6s var(--ease)}
 .card:hover .art{transform:scale(1.05) rotate(-1deg)}
 .demo{transition:box-shadow .3s}
+
+
+/* ---- Made for: three pastel notes in a zig-zag, joined by a drawn line ---- */
+.who{background-color:#f4f1e8;border-radius:44px 44px 0 0;margin-top:-44px;box-shadow:0 -22px 34px -26px rgba(15,27,45,.28);padding:130px 0 90px}
+.zig{position:relative;max-width:1000px;margin:0 auto;padding:10px 28px 20px;display:flex;flex-direction:column;gap:30px}
+.swoop{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.swoop path{fill:none;stroke:#bba9f4;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.75;vector-effect:non-scaling-stroke;transition:stroke-dashoffset 2.4s var(--ease)}
+.zig.in .swoop path{stroke-dashoffset:0}
+.wc{position:relative;z-index:1;width:min(520px,60%);padding:34px 30px 28px;border-radius:6px;box-shadow:0 22px 34px -22px rgba(15,27,45,.5),0 0 0 1px rgba(15,27,45,.05);rotate:-1.2deg}
+.wc.right{align-self:flex-end;rotate:1.2deg}
+.wc:nth-of-type(3){rotate:-.6deg}
+.wc .tp{left:50%;margin-left:-43px;top:-14px;rotate:-3deg}
+.wc.yellow .tp{background:rgba(251,182,206,.85)}.wc.blue .tp{background:rgba(160,220,170,.85)}
+.wc.pink{background:#ffe3ef}.wc.yellow{background:#fff0bd}.wc.blue{background:#d9f0fb}
+.wc-h{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:1.8rem;box-shadow:0 8px 16px -10px rgba(15,27,45,.45)}
+.nm{font-family:var(--hand);font-weight:700;font-size:2.5rem;color:#6b5bd6;line-height:1}
+.wc h3{margin:0 0 6px;font-size:1.15rem;font-weight:800;color:var(--navy)}
+.wc p{margin:0;color:#4a566e;line-height:1.7}
+.wc:hover{transform:translateY(-6px)}
+.spk{position:absolute;width:44px;height:44px;z-index:1;pointer-events:none;background:linear-gradient(#ffb703,#ffb703) center/3.5px 100% no-repeat,linear-gradient(#ffb703,#ffb703) center/100% 3.5px no-repeat;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.spk.s1{right:8%;top:42%}.spk.s2{right:14%;bottom:-1%;scale:.7}
+@media(max-width:800px){.wc{width:100%}.wc.right{align-self:auto}.swoop,.spk{display:none}.who{padding-top:110px}}

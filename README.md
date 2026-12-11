@@ -7,3 +7,7 @@ Open `index.html` through any local server, e.g. `python3 -m http.server`.
 - Only opacity/transform animations; `prefers-reduced-motion` respected.
 - English / Hinglish toggle. No trackers, no external requests; fonts are self-hosted (Figtree, SIL OFL).
 - App screenshots come from the Physica Notes app store assets.
+
+## Updating
+
+When you change `style.css` or `app.js`, bump the `?v=` number on their links in `index.html`. GitHub Pages caches files for a few minutes, and without a new number a visitor can get the new page with the old styles.
