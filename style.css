@@ -689,3 +689,11 @@ body{background:#fff}
 .sdots i{width:9px;height:9px;border-radius:50%;background:rgba(15,27,45,.22);transition:transform .35s var(--ease),background .3s,height .35s var(--ease)}
 .sdots i.on{background:var(--navy);height:26px;border-radius:6px}
 @media(max-width:1180px){.sdots{display:none}}
+
+/* ---- tray: no empty band above the pens, and narrower ---- */
+.tray{height:92px;gap:8px;padding:0 16px}
+.pens{height:88px;gap:0}
+.pn{width:27px;height:88px;transform:translateY(22px)}
+.pn:hover{transform:translateY(10px)}.pn.on{transform:translateY(1px)}.pn:active{transform:translateY(16px) scale(.97)}
+.pn svg{width:25px}
+@media(max-width:560px){.tray{height:86px;gap:6px;padding:0 12px}.pens{height:82px}.pn{width:25px;height:82px}.pn svg{width:23px}}
