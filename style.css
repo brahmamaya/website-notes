@@ -646,3 +646,11 @@ html{background:linear-gradient(#fff 50%,#17143f 50%)}
 .who,.classroom,.private,.download,.faq,.subjects{background:#fff}
 html{background:linear-gradient(#fff 50%,#17143f 50%)}
 body{background:#fff}
+
+/* ---- slower, and the pencil really writes: the tip scribbles up and down inside the letters ---- */
+.word{animation-duration:3.8s}
+.wpen{top:60%;animation-duration:4.6s}
+.wbob{animation:wbob .3s ease-in-out 12 alternate .45s both}
+.wbob svg{transform:rotate(36deg) scale(2.1)}
+@keyframes wbob{from{translate:-.03em -.3em}to{translate:.03em .22em}}
+.ribbon path{animation-delay:4.2s}
