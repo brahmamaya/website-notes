@@ -35,160 +35,192 @@
 <main id="main">
 <!-- HERO: a real sheet of paper you can write on -->
 <section class="hero" id="top">
-  <canvas id="paper" aria-label="Try the pen: draw anywhere on this page"></canvas>
+  <canvas id="hl" aria-hidden="true"></canvas>
+  <canvas id="paper" aria-label="Try the pens: draw anywhere on this page"></canvas>
   <div class="hero-in">
-    <p class="eyebrow reveal"><span class="dot"></span><span data-en="Free · Offline · No account" data-hi="Free · Offline · Koi account nahi">Free · Offline · No account</span></p>
-    <h1 class="reveal">
-      <span data-en="Write it." data-hi="Likho.">Write it.</span>
-      <span class="hl hl-a" data-en="Draw it." data-hi="Banao.">Draw it.</span>
-      <span class="hl hl-b" data-en="Teach it." data-hi="Padhao.">Teach it.</span>
+    <h1 class="word" aria-label="Physica Notes">
+      <span class="ink" aria-hidden="true">Physica Notes</span>
+      <svg class="ribbon" viewBox="0 0 160 120" aria-hidden="true"><path d="M10 100C40 112 96 96 118 58c18-30-2-52-22-40-20 12-8 52 34 50" fill="none" stroke="#ff8fc7" stroke-width="9" stroke-linecap="round" pathLength="1"/></svg>
     </h1>
-    <p class="lead reveal" data-en="A notebook that never lags and a board that fills the whole classroom. Made for teachers, loved by students." data-hi="Aisi notebook jo kabhi atakti nahi, aur aisa board jo poori class mein chalta hai. Teachers ke liye bana.">A notebook that never lags and a board that fills the whole classroom. Made for teachers, loved by students.</p>
+    <p class="tag"><span class="mark" data-en="Write it. Draw it. Teach it." data-hi="Likho. Banao. Padhao.">Write it. Draw it. Teach it.</span></p>
+    <p class="lead reveal" data-en="A notebook that never lags and a board that fills the whole classroom. Free, offline, no account." data-hi="Aisi notebook jo kabhi atakti nahi aur aisa board jo poori class mein chalta hai. Free, offline, bina account.">A notebook that never lags and a board that fills the whole classroom. Free, offline, no account.</p>
     <div class="cta reveal">
       <a class="btn btn-primary" href="#download" data-en="Download free" data-hi="Free download karo">Download free</a>
       <a class="btn btn-ghost" href="#tour"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-en="See how it feels" data-hi="Dekho kaisa lagta hai">See how it feels</span></a>
     </div>
-    <p class="try reveal" id="tryhint"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M2 3c8 0 14 6 17 15m0 0l-1-7m1 7l-7-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Go on, write on this page with the pen below" data-hi="Neeche wala pen uthao, is page par likh ke dekho">Go on, write on this page with the pen below</span></p>
   </div>
 
-  <div class="note note-1" aria-hidden="true"><i class="tape"></i><b>F = m a</b><span>Newton, 2nd law</span></div>
-  <div class="note note-2" aria-hidden="true"><i class="tape"></i><b>V = I R</b><span>Ohm's law</span></div>
-  <div class="note note-3" aria-hidden="true"><i class="tape"></i><b>sin²θ + cos²θ = 1</b></div>
-  <svg class="doodle d-star" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4c2 14 8 24 26 26-18 2-24 12-26 26-2-14-8-24-26-26 18-2 24-12 26-26z" fill="none" stroke="#ffb703" stroke-width="3" stroke-linejoin="round"/></svg>
-  <svg class="doodle d-atom" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#6366f1" stroke-width="3"><ellipse cx="40" cy="40" rx="34" ry="12"/><ellipse cx="40" cy="40" rx="34" ry="12" transform="rotate(60 40 40)"/><ellipse cx="40" cy="40" rx="34" ry="12" transform="rotate(120 40 40)"/></g><circle cx="40" cy="40" r="5" fill="#6366f1"/></svg>
-  <svg class="doodle d-wave" viewBox="0 0 120 30" aria-hidden="true"><path d="M2 15c10-18 20-18 30 0s20 18 30 0 20-18 30 0 20 18 26 4" fill="none" stroke="#ff6b5a" stroke-width="4" stroke-linecap="round"/></svg>
-
-  <div class="pen" id="pen" role="toolbar" aria-label="Pen tools">
-    <button class="tool on" data-tool="pen" type="button" aria-label="Pen" title="Pen"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 0l0 0a2 2 0 010 3L8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
-    <button class="tool" data-tool="eraser" type="button" aria-label="Eraser" title="Eraser"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 20h12M5 15l9-9a2 2 0 013 0l2 2a2 2 0 010 3l-8 8H8l-3-3a1 1 0 010-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
-    <span class="sep"></span>
-    <button class="sw on" data-c="#0f1b2d" style="--c:#0f1b2d" type="button" aria-label="Black ink"></button>
-    <button class="sw" data-c="#e11d48" style="--c:#e11d48" type="button" aria-label="Red ink"></button>
-    <button class="sw" data-c="#2563eb" style="--c:#2563eb" type="button" aria-label="Blue ink"></button>
-    <button class="sw" data-c="#059669" style="--c:#059669" type="button" aria-label="Green ink"></button>
-    <button class="sw" data-c="#f59e0b" style="--c:#f59e0b" type="button" aria-label="Orange ink"></button>
-    <button class="sw" data-c="#8b5cf6" style="--c:#8b5cf6" type="button" aria-label="Violet ink"></button>
-    <span class="sep"></span>
-    <button class="tool" id="undo" type="button" aria-label="Clear page" title="Clear page"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 7h14M10 7V5h4v2m-6 0l1 12h6l1-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <!-- left: a plus chip that throws sparkles -->
+  <button class="plus" id="plus" type="button" aria-label="Sparkle"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></svg></button>
+  <!-- right: floating tool chip, tools take turns -->
+  <div class="chip" aria-hidden="true">
+    <i class="on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c4-9 6 3 9-5s4 2 9-5"/></svg></i>
+    <i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M12 6v13M9 19h6"/></svg></i>
+    <i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20C7 6 17 6 19 20"/></svg></i>
+    <i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><circle cx="17" cy="7" r="4"/><path d="M12 21l5-8 5 8z"/></svg></i>
+    <i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l3-12 5 8 4-6 4 10z"/></svg></i>
   </div>
+
+  <div class="note note-1" aria-hidden="true"><i class="tape"></i><p>F = m a</p><p class="s">a = 9.8 m/s²</p></div>
+  <div class="note note-2" aria-hidden="true"><i class="tape"></i><p class="t">To-do list!</p>
+    <ul>
+      <li><svg viewBox="0 0 24 24"><path d="M3 13l6 6L21 5"/></svg>Revise Ch. 5</li>
+      <li><svg viewBox="0 0 24 24"><path d="M3 13l6 6L21 5"/></svg>Make a quiz poll</li>
+      <li><svg viewBox="0 0 24 24"><path d="M3 13l6 6L21 5"/></svg>Print worksheet</li>
+    </ul></div>
+  <div class="note note-3" aria-hidden="true"><i class="tape"></i><p>sin²x + cos²x = 1</p></div>
+  <svg class="doodle d-star" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4c2 14 8 24 26 26-18 2-24 12-26 26-2-14-8-24-26-26 18-2 24-12 26-26z" fill="none" stroke="#ffb703" stroke-width="3" stroke-linejoin="round" pathLength="1"/></svg>
+  <svg class="doodle d-spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v10M20 27v10M3 20h10M27 20h10" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>
+  <svg class="doodle d-hash" viewBox="0 0 40 40" aria-hidden="true"><path d="M14 4l-4 32M28 4l-4 32M5 14h32M3 26h32" stroke="#ef476f" stroke-width="3.5" stroke-linecap="round" pathLength="1"/></svg>
+  <svg class="doodle d-dots" viewBox="0 0 50 60" aria-hidden="true"><circle cx="18" cy="12" r="7" fill="#7c3aed"/><circle cx="14" cy="42" r="14" fill="none" stroke="#7c3aed" stroke-width="3"/></svg>
+  <svg class="doodle d-rays" viewBox="0 0 50 50" aria-hidden="true"><path d="M8 40L2 22M18 30L14 10M30 22L38 8M40 34l8-6" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round" pathLength="1"/></svg>
+
+  <div class="tray" id="pen" role="toolbar" aria-label="Pens">
+    <div class="tray-l"><button class="mini" id="undo" type="button" aria-label="Undo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button><button class="mini" id="clear" type="button" aria-label="Clear page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2m-6 0l1 12h6l1-12"/></svg></button></div>
+    <div class="pens">
+      <button class="pn on" data-tool="fountain" type="button" aria-label="Fountain pen" title="Fountain pen"><i class="body fountain"></i></button>
+      <button class="pn" data-tool="pencil" type="button" aria-label="Pencil" title="Pencil"><i class="body pencil"></i></button>
+      <button class="pn" data-tool="marker" type="button" aria-label="Marker" title="Marker"><i class="body marker"></i></button>
+      <button class="pn" data-tool="highlighter" type="button" aria-label="Highlighter" title="Highlighter"><i class="body hlt"></i></button>
+      <button class="pn" data-tool="eraser" type="button" aria-label="Eraser" title="Eraser"><i class="body eraser"></i></button>
+    </div>
+    <div class="dots">
+      <button class="sw on" data-c="#0f1b2d" style="--c:#0f1b2d" type="button" aria-label="Black"></button>
+      <button class="sw" data-c="#ff6b4a" style="--c:#ff6b4a" type="button" aria-label="Orange"></button>
+      <button class="sw" data-c="#2563eb" style="--c:#2563eb" type="button" aria-label="Blue"></button>
+      <button class="sw" data-c="#7c5cff" style="--c:#7c5cff" type="button" aria-label="Violet"></button>
+      <button class="sw" data-c="#9be12a" style="--c:#9be12a" type="button" aria-label="Lime"></button>
+      <label class="sw wheel" aria-label="Pick any colour"><input type="color" id="cpick" value="#e11d48"></label>
+    </div>
+  </div>
+  <p class="trynote" id="trynote" aria-hidden="true"><span data-en="try the pens!" data-hi="pen try karo!">try the pens!</span><svg width="34" height="26" viewBox="0 0 26 22"><path d="M2 3c8 0 14 6 17 15m0 0l-1-7m1 7l-7-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
   <a class="scroll" href="#marquee" aria-label="Scroll down"><span></span></a>
 </section>
 
-<!-- Marquee -->
-<section class="marquee" id="marquee" aria-label="What you can do">
+<!-- washi tape strip -->
+<section class="strip" id="marquee" aria-label="What you can do">
   <div class="track">
-    <span>Physics</span><i>✦</i><span>Chemistry</span><i>✦</i><span>Maths</span><i>✦</i><span>Classes 8 to 12</span><i>✦</i><span>Graphs</span><i>✦</i><span>PDF &amp; slides</span><i>✦</i><span>Timer &amp; poll</span><i>✦</i><span>Works offline</span><i>✦</i>
-    <span>Physics</span><i>✦</i><span>Chemistry</span><i>✦</i><span>Maths</span><i>✦</i><span>Classes 8 to 12</span><i>✦</i><span>Graphs</span><i>✦</i><span>PDF &amp; slides</span><i>✦</i><span>Timer &amp; poll</span><i>✦</i><span>Works offline</span><i>✦</i>
+    <span>Physics</span><i>✿</i><span>Chemistry</span><i>✿</i><span>Maths</span><i>✿</i><span>Classes 8 to 12</span><i>✿</i><span>Graphs</span><i>✿</i><span>PDFs &amp; slides</span><i>✿</i><span>Timer &amp; poll</span><i>✿</i><span>Works offline</span><i>✿</i>
+    <span>Physics</span><i>✿</i><span>Chemistry</span><i>✿</i><span>Maths</span><i>✿</i><span>Classes 8 to 12</span><i>✿</i><span>Graphs</span><i>✿</i><span>PDFs &amp; slides</span><i>✿</i><span>Timer &amp; poll</span><i>✿</i><span>Works offline</span><i>✿</i>
   </div>
 </section>
 
-<!-- TOUR: sticky device, steps change the screen -->
+<!-- TOUR: a notebook spread -->
 <section class="tour" id="tour">
+  <div class="holes" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="sec-head reveal">
-    <p class="kicker" data-en="The tour" data-hi="Ek jhalak">The tour</p>
-    <h2 data-en="Everything on one smooth page" data-hi="Sab kuch ek smooth page par">Everything on one smooth page</h2>
+    <h2 class="hand"><span data-en="Open it. Write. That's it." data-hi="Kholo. Likho. Bas.">Open it. Write. That's it.</span>
+      <svg class="under" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11C60 2 120 16 180 8s90 4 116 2" pathLength="1"/></svg></h2>
+    <p class="sub" data-en="Scroll and watch the app. Tap a note to jump to it." data-hi="Scroll karo aur app dekho. Kisi note par tap karke seedha wahan jao.">Scroll and watch the app. Tap a note to jump to it.</p>
   </div>
   <div class="tour-grid">
     <ol class="steps">
-      <li class="step on" data-i="0"><span class="n">1</span><div><h3 data-en="Ink that keeps up" data-hi="Ink jo saath chalti hai">Ink that keeps up</h3><p data-en="Sharp at every zoom, even on fast handwriting. Pens, highlighter, eraser and your three favourite colours one tap away." data-hi="Har zoom par saaf, tez likhne par bhi. Pen, highlighter, eraser aur apne teen favourite rang ek tap par.">Sharp at every zoom, even on fast handwriting. Pens, highlighter, eraser and your three favourite colours one tap away.</p></div></li>
-      <li class="step" data-i="1"><span class="n">2</span><div><h3 data-en="Type an equation, get the graph" data-hi="Equation likho, graph pao">Type an equation, get the graph</h3><p data-en="Draw y = f(x), see the curve with its key points, then put it on the page and write around it." data-hi="y = f(x) likho, curve aur uske khaas points dekho, phir page par daal do aur uske aas-paas likho.">Draw y = f(x), see the curve with its key points, then put it on the page and write around it.</p></div></li>
-      <li class="step" data-i="2"><span class="n">3</span><div><h3 data-en="Ruler, protractor, compass" data-hi="Ruler, protractor, compass">Ruler, protractor, compass</h3><p data-en="Real geometry tools on the board, and a calculator that writes its answer on the page." data-hi="Board par asli geometry tools, aur calculator jo jawab seedha page par likhta hai.">Real geometry tools on the board, and a calculator that writes its answer on the page.</p></div></li>
-      <li class="step" data-i="3"><span class="n">4</span><div><h3 data-en="Run the whole class" data-hi="Poori class sambhalo">Run the whole class</h3><p data-en="Timer, ABCD poll and a team scoreboard float above your lesson and close with one tap." data-hi="Timer, ABCD poll aur team scoreboard lesson ke upar aate hain aur ek tap mein band.">Timer, ABCD poll and a team scoreboard float above your lesson and close with one tap.</p></div></li>
-      <li class="step" data-i="4"><span class="n">5</span><div><h3 data-en="Pages like a real notebook" data-hi="Asli notebook jaise pages">Pages like a real notebook</h3><p data-en="Add, reorder and copy pages. Plain, lined, grid or dotted. Swipe like paper." data-hi="Pages jodo, badlo, copy karo. Plain, lined, grid ya dotted. Kagaz ki tarah swipe.">Add, reorder and copy pages. Plain, lined, grid or dotted. Swipe like paper.</p></div></li>
+      <li class="step on" data-i="0"><span class="n">1</span><div><h3><span data-en="Ink that keeps up" data-hi="Ink jo saath chalti hai">Ink that keeps up</span></h3><p data-en="Sharp at every zoom, even on fast handwriting. Pens, highlighter, eraser and your three favourite colours, one tap away." data-hi="Har zoom par saaf, tez likhne par bhi. Pen, highlighter, eraser aur apne teen favourite rang, ek tap par.">Sharp at every zoom, even on fast handwriting. Pens, highlighter, eraser and your three favourite colours, one tap away.</p></div></li>
+      <li class="step" data-i="1"><span class="n">2</span><div><h3><span data-en="Type an equation, get the graph" data-hi="Equation likho, graph pao">Type an equation, get the graph</span></h3><p data-en="Write y = f(x), see the curve with its key points, put it on the page and write around it." data-hi="y = f(x) likho, curve aur uske khaas points dekho, page par daalo aur uske aas-paas likho.">Write y = f(x), see the curve with its key points, put it on the page and write around it.</p></div></li>
+      <li class="step" data-i="2"><span class="n">3</span><div><h3><span data-en="Ruler, protractor, compass" data-hi="Ruler, protractor, compass">Ruler, protractor, compass</span></h3><p data-en="Real geometry tools on the board, and a calculator that writes its answer on the page." data-hi="Board par asli geometry tools, aur calculator jo jawab seedha page par likhta hai.">Real geometry tools on the board, and a calculator that writes its answer on the page.</p></div></li>
+      <li class="step" data-i="3"><span class="n">4</span><div><h3><span data-en="Run the whole class" data-hi="Poori class sambhalo">Run the whole class</span></h3><p data-en="Timer, ABCD poll and a team scoreboard float above your lesson and close with one tap." data-hi="Timer, ABCD poll aur team scoreboard lesson ke upar aate hain aur ek tap mein band.">Timer, ABCD poll and a team scoreboard float above your lesson and close with one tap.</p></div></li>
+      <li class="step" data-i="4"><span class="n">5</span><div><h3><span data-en="Pages like a real notebook" data-hi="Asli notebook jaise pages">Pages like a real notebook</span></h3><p data-en="Add, reorder and copy pages. Plain, lined, grid or dotted. Swipe like paper." data-hi="Pages jodo, badlo, copy karo. Plain, lined, grid ya dotted. Kagaz ki tarah swipe.">Add, reorder and copy pages. Plain, lined, grid or dotted. Swipe like paper.</p></div></li>
     </ol>
     <div class="stage" aria-hidden="true">
-      <div class="device">
-        <div class="bar"><i></i><i></i><i></i></div>
+      <figure class="photo big"><i class="tp t1"></i><i class="tp t2"></i>
         <div class="screens">
           <img class="s on" src="img/tablet-1-notes.webp" alt="" width="1600" height="1000">
           <img class="s" src="img/tablet-2-graph.webp" alt="" width="1600" height="1000" loading="lazy">
           <img class="s" src="img/tablet-3-instruments.webp" alt="" width="1600" height="1000" loading="lazy">
           <img class="s" src="img/tablet-4-classroom.webp" alt="" width="1600" height="1000" loading="lazy">
           <img class="s" src="img/tablet-5-pages.webp" alt="" width="1600" height="1000" loading="lazy">
-        </div>
-      </div>
-      <div class="phone"><img src="img/phone-2-graph.webp" alt="" width="540" height="1080" loading="lazy"></div>
-      <div class="progress"><i></i></div>
+        </div></figure>
+      <figure class="photo small"><i class="tp t3"></i><img src="img/phone-2-graph.webp" alt="" width="540" height="1080" loading="lazy"></figure>
+      <svg class="scrib" viewBox="0 0 260 14" aria-hidden="true"><path class="bg" d="M3 8c30-8 60 6 90 0s60-6 90 0 50 4 74 0" pathLength="1"/><path class="fg" d="M3 8c30-8 60 6 90 0s60-6 90 0 50 4 74 0" pathLength="1"/></svg>
     </div>
   </div>
 </section>
 
-<!-- SUBJECTS -->
+<!-- SUBJECTS: index cards -->
 <section class="subjects" id="subjects">
   <div class="sec-head reveal">
-    <p class="kicker" data-en="Made for science" data-hi="Science ke liye bana">Made for science</p>
-    <h2 data-en="Three subjects, three colours" data-hi="Teen vishay, teen rang">Three subjects, three colours</h2>
-    <p class="sub" data-en="Ready-made shapes and diagram pieces for Classes 8 to 12. Drop them on the page and label them." data-hi="Class 8 se 12 ke liye tayyar shapes aur diagram pieces. Page par daalo aur naam likho.">Ready-made shapes and diagram pieces for Classes 8 to 12. Drop them on the page and label them.</p>
+    <h2 class="hand"><span data-en="Made for the science class" data-hi="Science class ke liye bana">Made for the science class</span>
+      <svg class="under" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11C60 2 120 16 180 8s90 4 116 2" pathLength="1"/></svg></h2>
+    <p class="sub" data-en="Ready-made shapes and diagram pieces for Classes 8 to 12. Drop them on the page, then label them yourself." data-hi="Class 8 se 12 ke liye tayyar shapes aur diagram pieces. Page par daalo aur naam khud likho.">Ready-made shapes and diagram pieces for Classes 8 to 12. Drop them on the page, then label them yourself.</p>
   </div>
   <div class="cards">
-    <article class="card c-phy reveal">
-      <svg class="art" viewBox="0 0 220 140" aria-hidden="true"><path d="M10 120h200M10 120V10" stroke="currentColor" stroke-width="2" fill="none" opacity=".35"/><path class="draw" d="M14 112C50 112 70 20 110 20s60 92 96 92" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle class="pop" cx="110" cy="20" r="6" fill="currentColor"/></svg>
+    <article class="card c-phy reveal"><i class="tp"></i>
+      <svg class="art" viewBox="0 0 220 130" aria-hidden="true"><path d="M10 112h200M10 112V8" stroke="currentColor" stroke-width="2" fill="none" opacity=".4"/><path class="draw" d="M14 104C50 104 70 16 110 16s60 88 96 88" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" pathLength="1"/><circle class="pop" cx="110" cy="16" r="6" fill="currentColor"/></svg>
       <h3>Physics</h3><p data-en="Vectors, circuits, lenses, waves, graphs of motion." data-hi="Vectors, circuits, lenses, waves, motion ke graphs.">Vectors, circuits, lenses, waves, graphs of motion.</p>
     </article>
-    <article class="card c-che reveal">
-      <svg class="art" viewBox="0 0 220 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path class="draw" d="M80 20h60M95 20v40L55 118a8 8 0 007 12h96a8 8 0 007-12L125 60V20"/></g><circle class="pop" cx="100" cy="100" r="7" fill="currentColor"/><circle class="pop d2" cx="124" cy="88" r="5" fill="currentColor"/></svg>
+    <article class="card c-che reveal"><i class="tp"></i>
+      <svg class="art" viewBox="0 0 220 130" aria-hidden="true"><path class="draw" d="M82 12h56M96 12v38L56 108a8 8 0 007 12h94a8 8 0 007-12L124 50V12" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/><circle class="pop" cx="100" cy="98" r="7" fill="currentColor"/><circle class="pop d2" cx="124" cy="86" r="5" fill="currentColor"/></svg>
       <h3>Chemistry</h3><p data-en="Apparatus, bonds, structures, periodic table helpers." data-hi="Apparatus, bonds, structures, periodic table ke helpers.">Apparatus, bonds, structures, periodic table helpers.</p>
     </article>
-    <article class="card c-mat reveal">
-      <svg class="art" viewBox="0 0 220 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path class="draw" d="M30 120L110 20l80 100z"/><path d="M30 120h160" opacity=".4"/></g><path d="M110 20v100" stroke="currentColor" stroke-width="3" stroke-dasharray="6 7" fill="none"/></svg>
+    <article class="card c-mat reveal"><i class="tp"></i>
+      <svg class="art" viewBox="0 0 220 130" aria-hidden="true"><path class="draw" d="M30 112L110 14l80 98z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/><path d="M110 14v98" stroke="currentColor" stroke-width="3" stroke-dasharray="6 7" fill="none"/></svg>
       <h3>Maths</h3><p data-en="Geometry tools, 3D solids, graphs and a scientific calculator." data-hi="Geometry tools, 3D solids, graphs aur scientific calculator.">Geometry tools, 3D solids, graphs and a scientific calculator.</p>
     </article>
   </div>
 </section>
 
-<!-- CLASSROOM -->
+<!-- CLASSROOM: working demos -->
 <section class="classroom" id="classroom">
   <div class="sec-head reveal">
-    <p class="kicker" data-en="Classroom ready" data-hi="Class ke liye tayyar">Classroom ready</p>
-    <h2 data-en="Built for the big board" data-hi="Bade board ke liye bana">Built for the big board</h2>
-    <p class="sub" data-en="Tested for lag-free writing on classroom panels as well as on a phone." data-hi="Classroom panel aur phone dono par bina atke likhne ke liye test kiya.">Tested for lag-free writing on classroom panels as well as on a phone.</p>
+    <h2 class="hand"><span data-en="Try the classroom tools" data-hi="Classroom tools try karo">Try the classroom tools</span>
+      <svg class="under" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11C60 2 120 16 180 8s90 4 116 2" pathLength="1"/></svg></h2>
+    <p class="sub" data-en="These are real. Vote, start the timer, lift the tape. The app feels like this on a classroom panel too." data-hi="Ye asli hain. Vote do, timer chalao, tape hatao. Classroom panel par bhi app aisa hi lagta hai.">These are real. Vote, start the timer, lift the tape. The app feels like this on a classroom panel too.</p>
   </div>
-  <div class="bento">
-    <div class="b b-wide reveal"><h3 data-en="Timer, poll, picker, scoreboard" data-hi="Timer, poll, picker, scoreboard">Timer, poll, picker, scoreboard</h3><p data-en="Everything a quiz needs, floating on top of the lesson." data-hi="Quiz ki saari cheezein lesson ke upar.">Everything a quiz needs, floating on top of the lesson.</p>
-      <div class="mini-poll" aria-hidden="true"><div><b>A</b><i style="--w:18%"></i></div><div><b>B</b><i style="--w:68%"></i></div><div><b>C</b><i style="--w:16%"></i></div><div><b>D</b><i style="--w:4%"></i></div></div></div>
-    <div class="b b-tall reveal"><h3 data-en="PDF &amp; slides" data-hi="PDF &amp; slides">PDF &amp; slides</h3><p data-en="Open a PDF or PowerPoint and write straight on it." data-hi="PDF ya PowerPoint kholo aur seedha us par likho.">Open a PDF or PowerPoint and write straight on it.</p><div class="pdf" aria-hidden="true"><i></i><i></i><i></i></div></div>
-    <div class="b reveal"><h3 data-en="Spotlight &amp; tape" data-hi="Spotlight &amp; tape">Spotlight &amp; tape</h3><p data-en="Hide answers under tape, reveal with a tap." data-hi="Jawab tape ke neeche chhupao, tap par dikhao.">Hide answers under tape, reveal with a tap.</p><div class="tapeDemo" aria-hidden="true"><span>x = 42</span><em></em></div></div>
-    <div class="b b-wide b-dark reveal"><h3 data-en="Sharp from phone to 86 inches" data-hi="Phone se 86 inch tak saaf">Sharp from phone to 86 inches</h3><p data-en="Vector ink, so lines stay crisp when you zoom in or fill a giant panel." data-hi="Vector ink, isliye zoom karne par ya bade panel par bhi lakeeren saaf rehti hain.">Vector ink, so lines stay crisp when you zoom in or fill a giant panel.</p></div>
-    <div class="b reveal"><h3 data-en="Read-only mode" data-hi="Read-only mode">Read-only mode</h3><p data-en="Explain without anything changing by mistake." data-hi="Samjhao, aur galti se kuch na badle.">Explain without anything changing by mistake.</p></div>
+  <div class="board">
+    <div class="demo poll reveal" id="poll"><h3 data-en="Quick poll" data-hi="Quick poll">Quick poll</h3><p class="q" data-en="Which of these is a vector?" data-hi="Inme se vector kaun sa hai?">Which of these is a vector?</p>
+      <div class="opts">
+        <button type="button" data-k="0"><b>A</b><span>speed</span><i><u></u></i><em>0</em></button>
+        <button type="button" data-k="1"><b>B</b><span>velocity</span><i><u></u></i><em>0</em></button>
+        <button type="button" data-k="2"><b>C</b><span>mass</span><i><u></u></i><em>0</em></button>
+        <button type="button" data-k="3"><b>D</b><span>time</span><i><u></u></i><em>0</em></button>
+      </div><button class="link" id="pollreset" type="button" data-en="start again" data-hi="dobara shuru">start again</button></div>
+    <div class="demo timer reveal" id="timer"><h3 data-en="Timer" data-hi="Timer">Timer</h3>
+      <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bgc"/><circle cx="60" cy="60" r="52" class="fgc" id="ringfg" pathLength="1"/></svg><b id="tleft">1:00</b></div>
+      <div class="tb"><button class="btn btn-primary btn-sm" id="tgo" type="button" data-en="Start" data-hi="Shuru">Start</button><button class="btn btn-ghost btn-sm" id="tmin" type="button">+1 min</button></div></div>
+    <div class="demo tapeq reveal" id="tapeq"><h3 data-en="Tape" data-hi="Tape">Tape</h3><p class="q" data-en="A 2 kg block accelerates at 3 m/s². What is the force?" data-hi="2 kg ka block 3 m/s² se accelerate hota hai. Force kitna?">A 2 kg block accelerates at 3 m/s². What is the force?</p>
+      <button class="ans" id="ans" type="button" aria-pressed="false"><span>F = 6 N</span><em data-en="tap to lift" data-hi="tap karo">tap to lift</em></button></div>
+    <div class="demo pdfd reveal"><h3>PDF &amp; slides</h3><div class="pg" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 120 60"><ellipse cx="62" cy="34" rx="50" ry="16" pathLength="1"/></svg></div><p data-en="Open a PDF or PowerPoint and write straight on it." data-hi="PDF ya PowerPoint kholo aur seedha us par likho.">Open a PDF or PowerPoint and write straight on it.</p></div>
+    <div class="demo zoomd reveal"><h3 data-en="Sharp at 86 inches" data-hi="86 inch par bhi saaf">Sharp at 86 inches</h3><div class="zv"><svg id="zsvg" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 58h104M12 62V6" stroke="#9aa5b8" stroke-width="1.2" fill="none"/><path d="M12 54C34 54 40 12 60 12s26 42 48 42" stroke="#2563eb" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="60" cy="12" r="2.6" fill="#ff6b4a"/></svg></div><input id="zoom" type="range" min="1" max="6" step="0.1" value="1" aria-label="Zoom"><p data-en="Drag to zoom. Ink is vector, so lines stay crisp." data-hi="Zoom karne ke liye drag karo. Ink vector hai, isliye lakeeren saaf rehti hain.">Drag to zoom. Ink is vector, so lines stay crisp.</p></div>
   </div>
 </section>
 
-<!-- PRIVACY -->
+<!-- PRIVACY: the promise page -->
 <section class="private" id="private">
-  <div class="sec-head reveal">
-    <p class="kicker" data-en="Your lessons, your device" data-hi="Aapke lesson, aapka device">Your lessons, your device</p>
-    <h2 data-en="Nothing leaves your phone" data-hi="Kuch bhi aapke phone se bahar nahi jaata">Nothing leaves your phone</h2>
+  <div class="promise reveal">
+    <i class="tp"></i>
+    <h2 class="hand"><span data-en="Our promise" data-hi="Humara wada">Our promise</span></h2>
+    <ul>
+      <li><svg viewBox="0 0 24 24"><path d="M3 13l6 6L21 5" pathLength="1"/></svg><span data-en="No account. No sign-in." data-hi="Koi account nahi. Koi sign-in nahi.">No account. No sign-in.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M3 13l6 6L21 5" pathLength="1"/></svg><span data-en="No ads. No tracking." data-hi="Koi ads nahi. Koi tracking nahi.">No ads. No tracking.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M3 13l6 6L21 5" pathLength="1"/></svg><span data-en="Works fully offline." data-hi="Poori tarah offline chalta hai.">Works fully offline.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M3 13l6 6L21 5" pathLength="1"/></svg><span data-en="Your notebooks stay on your device. Back them up in one file." data-hi="Aapki notebooks aapke device par rehti hain. Ek file mein backup lo.">Your notebooks stay on your device. Back them up in one file.</span></li>
+    </ul>
+    <div class="stamp" aria-hidden="true"><span data-en="stays on your device" data-hi="aapke device par hi">stays on your device</span></div>
   </div>
-  <ul class="pills reveal">
-    <li data-en="No account or sign-in" data-hi="Koi account ya sign-in nahi">No account or sign-in</li>
-    <li data-en="No ads" data-hi="Koi ads nahi">No ads</li>
-    <li data-en="No tracking" data-hi="Koi tracking nahi">No tracking</li>
-    <li data-en="Works fully offline" data-hi="Poori tarah offline chalta hai">Works fully offline</li>
-    <li data-en="One-file backup" data-hi="Ek file mein backup">One-file backup</li>
-  </ul>
 </section>
 
-<!-- DOWNLOAD -->
+<!-- DOWNLOAD: tickets -->
 <section class="download" id="download">
   <div class="sec-head reveal">
-    <h2 data-en="Start writing in a minute" data-hi="Ek minute mein likhna shuru karo">Start writing in a minute</h2>
-    <p class="sub" data-en="Free for every teacher and student. Pick your device on physica.in." data-hi="Har teacher aur student ke liye free. physica.in par apna device chuno.">Free for every teacher and student. Pick your device on physica.in.</p>
+    <h2 class="hand"><span data-en="Get it before the next bell" data-hi="Agli ghanti se pehle le lo">Get it before the next bell</span>
+      <svg class="under" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11C60 2 120 16 180 8s90 4 116 2" pathLength="1"/></svg></h2>
+    <p class="sub" data-en="Free for every teacher and student. Choose your device on physica.in." data-hi="Har teacher aur student ke liye free. physica.in par apna device chuno.">Free for every teacher and student. Choose your device on physica.in.</p>
   </div>
-  <div class="dl reveal">
-    <a class="plat" href="https://physica.in/"><b>Android</b><span data-en="Phone, tablet &amp; classroom board" data-hi="Phone, tablet aur classroom board">Phone, tablet &amp; classroom board</span></a>
-    <a class="plat" href="https://physica.in/"><b>iPad &amp; iPhone</b><span data-en="Install from your browser" data-hi="Browser se install karo">Install from your browser</span></a>
-    <a class="plat" href="https://physica.in/"><b>Laptop</b><span data-en="Windows, Mac, Chromebook" data-hi="Windows, Mac, Chromebook">Windows, Mac, Chromebook</span></a>
+  <div class="tickets reveal">
+    <a class="ticket t-a" href="https://physica.in/"><small>ADMIT ONE</small><b>Android</b><span data-en="Phone, tablet &amp; classroom board" data-hi="Phone, tablet aur classroom board">Phone, tablet &amp; classroom board</span></a>
+    <a class="ticket t-b" href="https://physica.in/"><small>ADMIT ONE</small><b>iPad &amp; iPhone</b><span data-en="Install from your browser" data-hi="Browser se install karo">Install from your browser</span></a>
+    <a class="ticket t-c" href="https://physica.in/"><small>ADMIT ONE</small><b>Laptop</b><span data-en="Windows, Mac, Chromebook" data-hi="Windows, Mac, Chromebook">Windows, Mac, Chromebook</span></a>
   </div>
 </section>
 
 <!-- FAQ -->
 <section class="faq" id="faq">
-  <div class="sec-head reveal"><h2>FAQ</h2></div>
+  <div class="sec-head reveal"><h2 class="hand"><span>Questions?</span><svg class="under" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11C60 2 120 16 180 8s90 4 116 2" pathLength="1"/></svg></h2></div>
   <div class="qa reveal">
     <details><summary data-en="Is it really free?" data-hi="Kya sach mein free hai?">Is it really free?</summary><div><p data-en="Yes. No account, no ads, no tracking." data-hi="Haan. Koi account, ads ya tracking nahi.">Yes. No account, no ads, no tracking.</p></div></details>
     <details><summary data-en="Does it need internet?" data-hi="Kya internet chahiye?">Does it need internet?</summary><div><p data-en="No. It works fully offline. Internet is used only to check for updates." data-hi="Nahi. Poora offline chalta hai. Internet sirf update check karne ke liye hai.">No. It works fully offline. Internet is used only to check for updates.</p></div></details>
-    <details><summary data-en="Where are my notebooks stored?" data-hi="Meri notebooks kahan rehti hain?">Where are my notebooks stored?</summary><div><p data-en="Only on your device. You can back everything up into one file and bring it back any time." data-hi="Sirf aapke device par. Sab kuch ek file mein backup karke kabhi bhi wapas la sakte ho.">Only on your device. You can back everything up into one file and bring it back any time.</p></div></details>
-    <details><summary data-en="Can I open PDFs and slides?" data-hi="Kya PDF aur slides khol sakta hoon?">Can I open PDFs and slides?</summary><div><p data-en="Yes, open a PDF or PowerPoint and write on it. Save pages as PDF or picture." data-hi="Haan, PDF ya PowerPoint kholo aur us par likho. Pages ko PDF ya picture mein save karo.">Yes, open a PDF or PowerPoint and write on it. Save pages as PDF or picture.</p></div></details>
+    <details><summary data-en="Where are my notebooks stored?" data-hi="Meri notebooks kahan rehti hain?">Where are my notebooks stored?</summary><div><p data-en="Only on your device. Back everything up into one file and bring it back any time." data-hi="Sirf aapke device par. Sab kuch ek file mein backup karke kabhi bhi wapas la sakte ho.">Only on your device. Back everything up into one file and bring it back any time.</p></div></details>
+    <details><summary data-en="Can I open PDFs and slides?" data-hi="Kya PDF aur slides khol sakta hoon?">Can I open PDFs and slides?</summary><div><p data-en="Yes. Open a PDF or PowerPoint and write on it. Save pages as PDF or picture." data-hi="Haan. PDF ya PowerPoint kholo aur us par likho. Pages ko PDF ya picture mein save karo.">Yes. Open a PDF or PowerPoint and write on it. Save pages as PDF or picture.</p></div></details>
   </div>
 </section>
 </main>
@@ -196,7 +228,7 @@
 <footer class="foot">
   <div class="foot-in">
     <a class="brand" href="#top"><img src="img/logo.png" alt="" width="30" height="30"><span>Physica Notes</span></a>
-    <p data-en="Smooth notes and a digital board for teachers." data-hi="Teachers ke liye smooth notes aur digital board.">Smooth notes and a digital board for teachers.</p>
+    <p class="sign" data-en="Made with chalk dust, for teachers." data-hi="Teachers ke liye, chalk ki dhool se bana.">Made with chalk dust, for teachers.</p>
     <p class="links"><a href="https://physica.in/teachly-privacy.html">Privacy</a><a href="https://physica.in/teachly-terms.html">Terms</a><a href="https://physica.in/">physica.in</a></p>
   </div>
 </footer>
