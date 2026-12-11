@@ -289,3 +289,50 @@ details[open]>div{animation:fade .5s var(--ease)}
   .stamp{opacity:.85;transform:none}
 }
 main{overflow-x:clip}
+
+/* tour stage v2: UI pieces cut out of the app, layered with depth */
+.stage{height:auto;min-height:0;display:block;top:12vh}
+.sheet{position:absolute;inset:-18px -14px -18px -14px;background:#fffef7 repeating-linear-gradient(transparent 0 35px,rgba(80,130,220,.14) 35px 36px);border-radius:3px;rotate:-1.2deg;box-shadow:0 34px 60px -26px rgba(15,27,45,.55),0 0 0 1px rgba(15,27,45,.07)}
+.sheet .t1{left:-24px;top:-8px;rotate:-38deg}.sheet .t2{right:-24px;top:-8px;rotate:36deg;background:rgba(251,182,206,.82)}
+.scenes{position:relative;width:100%;max-width:760px;margin:0 auto;aspect-ratio:1/.9}
+.scene{position:absolute;inset:0;pointer-events:none}
+.cut{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;rotate:var(--r);opacity:0;translate:calc(var(--px,0)*var(--z,1)*14px) calc(var(--py,0)*var(--z,1)*10px);filter:drop-shadow(0 18px 20px rgba(15,27,45,.28)) drop-shadow(0 2px 3px rgba(15,27,45,.2));transition:translate .35s ease-out}
+.ann{position:absolute;left:var(--x);top:var(--y);margin:0;rotate:var(--r);font-family:var(--hand);font-weight:700;font-size:clamp(1.25rem,2.2vw,1.8rem);line-height:1.05;color:#e0482f;opacity:0}
+.ann svg{display:block;width:46px;height:38px;margin-top:2px;fill:none;stroke:#e0482f;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.ann path{stroke-dasharray:1;stroke-dashoffset:1}
+.scene.on .cut{animation:cutin .9s var(--ease) calc(var(--i)*.13s) both}
+.scene.on .ann{animation:annin .6s var(--ease) calc(var(--i)*.13s + .25s) both}
+.scene.on .ann path{animation:draw1 .9s var(--ease) calc(var(--i)*.13s + .6s) forwards}
+@keyframes cutin{from{opacity:0;transform:translateY(34px) scale(.93)}to{opacity:1;transform:none}}
+@keyframes annin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scrib{bottom:-34px}
+@media(max-width:900px){.stage{top:76px}.sheet{inset:-8px -6px -8px -6px}.scene .cut{filter:drop-shadow(0 10px 12px rgba(15,27,45,.28))}.ann{font-size:1.15rem}}
+@media(prefers-reduced-motion:reduce){.cut,.ann{opacity:1!important}.scene:not(.on){display:none}.scene .ann path{stroke-dashoffset:0}}
+
+/* store buttons */
+.store{display:inline-flex;align-items:center;gap:12px;padding:10px 20px 10px 16px;border-radius:16px;background:var(--navy);color:#fff;font-weight:700;line-height:1.05;border:0;box-shadow:0 12px 24px -12px rgba(23,20,63,.8);transition:transform .25s var(--ease),box-shadow .25s var(--ease);pointer-events:auto}
+.store small{display:block;font-size:.72rem;font-weight:600;opacity:.8;letter-spacing:.02em}
+.store b{display:block;font-size:1.28rem;letter-spacing:-.01em}
+.store.play:hover{transform:translateY(-3px);box-shadow:0 18px 28px -12px rgba(23,20,63,.85)}.store.play:active{transform:scale(.96)}
+.store.soon{background:rgba(255,255,255,.7);color:var(--navy);border:2px dashed rgba(23,20,63,.4);box-shadow:none;cursor:default;position:relative}
+.store.soon::after{content:"soon";position:absolute;right:-10px;top:-14px;rotate:10deg;font-family:var(--hand);font-size:1.5rem;color:#e0482f}
+.ticket.soon{cursor:default;--tc:#e7e3f5}.ticket.soon:hover{transform:none}
+.soonstamp{position:absolute;right:14px;top:14px;rotate:12deg;font-style:normal;font-family:var(--hand);font-weight:700;font-size:1.7rem;color:#e0482f;border:3px solid #e0482f;border-radius:10px;padding:0 10px}
+
+/* the app's own ten pens, standing in the tray */
+.pens{gap:2px}
+.pn{width:30px}
+.pn svg{display:block;width:28px;height:auto;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.pens{overflow:visible}
+.tray{overflow:hidden}
+.pn .clipm{display:none}
+@media(max-width:900px){.tray{overflow-x:auto;scrollbar-width:none}.tray::-webkit-scrollbar{display:none}}
+
+.tray{height:128px;padding-top:0;align-items:center;gap:16px}
+.tray-l{align-self:center;margin:0}
+.pens{align-self:flex-end;height:112px;gap:1px;align-items:flex-end}
+.pn{width:36px;height:112px;align-items:flex-start;transform:translateY(30px)}
+.pn:hover{transform:translateY(16px)}.pn.on{transform:translateY(2px)}
+.pn svg{width:34px}
+.dots{align-self:center;margin:0}
+@media(max-width:560px){.tray{height:112px;gap:8px}.pens{height:96px}.pn{width:30px;height:96px}.pn svg{width:28px}}

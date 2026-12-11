@@ -37,32 +37,69 @@
   langBtn.addEventListener('click', () => { hi = !hi; setLang(hi); });
 
   /* ---------- tour: scroll picks the screen ---------- */
-  const steps = $$('.step'), shots = $$('.screens .s'), bar = $('.scrib .fg');
-  const phoneImg = $('.photo.small img');
+  const steps = $$('.step'), shots = $$('.scene'), bar = $('.scrib .fg');
   const phones = ['img/phone-2-graph.webp', 'img/phone-2-graph.webp', 'img/phone-3-calculator.webp', 'img/phone-3-calculator.webp', 'img/phone-2-graph.webp'];
   const show = (i) => {
     steps.forEach((s, k) => s.classList.toggle('on', k === i));
     shots.forEach((s, k) => s.classList.toggle('on', k === i));
     bar.style.strokeDashoffset = String(1 - (i + 1) / steps.length);
-    if (phoneImg.getAttribute('src') !== phones[i]) phoneImg.src = phones[i];
   };
   const so = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) show(+e.target.dataset.i);
   }), { rootMargin: '-42% 0px -48% 0px' });
   steps.forEach((s) => { so.observe(s); s.addEventListener('click', () => show(+s.dataset.i)); });
-  $$('.screens .s').forEach((i) => i.removeAttribute('loading'));
+  const scenes = $('#scenes');
+  if (scenes && !reduce && !matchMedia('(pointer: coarse)').matches) {
+    $('.stage').addEventListener('pointermove', (e) => {
+      const r = scenes.getBoundingClientRect();
+      scenes.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      scenes.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    }, { passive: true });
+  }
 
   /* ---------- the paper: write on the hero with real-feeling pens ---------- */
   const cv = $('#paper'), hv = $('#hl');
   const ctx = cv.getContext('2d'), hctx = hv.getContext('2d');
   const PENS = {
-    fountain:    { w: [1.6, 5], speed: true },
-    pencil:      { w: [2.6, 2.6], alpha: 0.8 },
+    pen:         { w: [1.9, 2.8], speed: true },
+    fineliner:   { w: [1.4, 1.4] },
+    pencil:      { w: [2.2, 2.2], alpha: 0.82 },
+    crayon:      { w: [7, 7], crayon: true },
     marker:      { w: [6, 6] },
-    highlighter: { w: [20, 20], layer: 'hl' },
+    fountain:    { w: [1.5, 5], speed: true },
+    watercolor:  { w: [18, 18], layer: 'hl' },
+    brush:       { w: [3, 13], brush: true },
+    calligraphy: { w: [2.2, 9], nib: true },
+    highlighter: { w: [22, 22], layer: 'hl' },
     eraser:      { w: [28, 28], erase: true },
   };
-  let dpr = 1, color = '#0f1b2d', tool = 'fountain';
+  const KINDS = ['pen', 'fineliner', 'pencil', 'crayon', 'marker', 'fountain', 'watercolor', 'brush', 'calligraphy', 'highlighter'];
+  /* The ten pen drawings are the app's own (src/ui/pentray.ts), drawn standing tip-up in a 22 x 100 box. */
+  const pbar = (y) => `<rect x="3" y="${y}" width="16" height="${100 - y}" fill="url(#pb-bar)"/>`;
+  const pring = (y, h, c) => `<rect x="3" y="${y}" width="16" height="${h}" fill="${c}" stroke="#fff" stroke-opacity=".22" stroke-width=".4"/><rect x="3" y="${y}" width="16" height="${h}" fill="url(#pb-shine)"/>`;
+  const ptint = (d, c, o = 1) => `<path d="${d}" fill="${c}" fill-opacity="${o}" stroke="#fff" stroke-opacity=".28" stroke-width=".5"/><path d="${d}" fill="url(#pb-shine)"/>`;
+  const DRAW = {
+    pen: (c) => `${pbar(34)}${pring(34, 2, 'url(#pb-chrome)')}<path d="M4 34 L9.6 9 Q11 5 12.4 9 L18 34Z" fill="url(#pb-bar)"/><path d="M8.4 14 L9.6 9 Q11 5 12.4 9 L13.6 14Z" fill="url(#pb-chrome)"/><circle cx="11" cy="5.4" r="1.5" fill="${c}"/>${pring(50, 3, c)}`,
+    fineliner: (c) => `${pbar(36)}<path d="M3 36 C3 31 8 26 8.5 24 H13.5 C14 26 19 31 19 36Z" fill="url(#pb-bar)"/><rect x="9" y="14" width="4" height="10.5" fill="url(#pb-chrome)"/><rect x="10.2" y="6" width="1.6" height="8.5" rx=".6" fill="${c}" stroke="#fff" stroke-opacity=".35" stroke-width=".4"/>${pring(52, 4, c)}`,
+    pencil: (c) => `${ptint('M3 36 V100 H19 V36Z', c)}<path d="M3 36 L11 8 L19 36Z" fill="url(#pb-wood)"/>${ptint('M8.6 16.4 L11 8 L13.4 16.4Z', c)}<path d="M3 36 l2.7-2 2.6 2 2.7-2 2.6 2 2.7-2 2.7 2Z" fill="${c}"/>`,
+    crayon: (c) => `${ptint('M4 38 L7.5 14 Q11 6 14.5 14 L18 38Z', c)}${pbar(38)}${pring(40, 2, c)}${pring(60, 2, c)}<rect x="3" y="44" width="16" height="14" fill="${c}" fill-opacity=".9"/><rect x="3" y="44" width="16" height="14" fill="url(#pb-shine)"/>`,
+    marker: (c) => `${pbar(36)}<path d="M3 36 C3 31 6 27 6.5 25 H15.5 C16 27 19 31 19 36Z" fill="url(#pb-bar)"/>${ptint('M7.2 25 V13 L14.8 8 V25Z', c)}${pring(52, 6, c)}`,
+    fountain: (c) => `${pbar(38)}${pring(38, 2, 'url(#pb-gold)')}<path d="M4.5 38 C5 27 8.5 16 11 4 C13.5 16 17 27 17.5 38Z" fill="url(#pb-gold)"/><path d="M11 7 V24" stroke="#3b2a0c" stroke-width=".6"/><circle cx="11" cy="25.4" r="1.2" fill="#3b2a0c"/><path d="M10 5.5 L11 4 L12 5.5Z" fill="${c}"/>${pring(54, 2, 'url(#pb-gold)')}`,
+    watercolor: (c) => `${pbar(40)}<path d="M3 40 C3 34 7 28 7.5 26 H14.5 C15 28 19 34 19 40Z" fill="url(#pb-bar)"/><rect x="7.2" y="22" width="7.6" height="5" fill="url(#pb-chrome)"/>${ptint('M7.8 22.5 C7.8 15 10 9 11 4 C12 9 14.2 15 14.2 22.5Z', c)}${pring(56, 3, c)}`,
+    brush: (c) => `${pbar(42)}<rect x="6" y="26" width="10" height="17" rx="1" fill="url(#pb-chrome)"/><path d="M6 31h10M6 35h10" stroke="#000" stroke-opacity=".25" stroke-width=".7"/>${ptint('M6.5 26.5 C6 17 9 9 11 4.5 C13 9 16 17 15.5 26.5Z', c)}`,
+    calligraphy: (c) => `${pbar(38)}<path d="M4.5 38 L6.6 15 L17 9 L17.6 38Z" fill="url(#pb-chrome)"/><path d="M6.6 15 L17 9" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><path d="M6.6 15 L17 9" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 13 V27" stroke="#2c2e33" stroke-width=".6"/><circle cx="11.5" cy="28" r="1.1" fill="#2c2e33"/>${pring(54, 3, c)}`,
+    highlighter: (c) => `<rect x="2" y="34" width="18" height="66" fill="url(#pb-bar)"/><path d="M2 34 C2 29 4 25 4.5 23 H17.5 C18 25 20 29 20 34Z" fill="url(#pb-bar)"/>${ptint('M5.4 23 V12 L16.6 6 V23Z', c, 0.92)}${pring(50, 9, c)}`,
+  };
+  const ERASER = '<path d="M3 30 C3 24 6 20 11 20 C16 20 19 24 19 30 V100 H3Z" fill="#f4f6f9" stroke="#cbd2dc" stroke-width=".6"/><path d="M3 30 C3 24 6 20 11 20 C16 20 19 24 19 30 V46 H3Z" fill="#fda4af"/><path d="M3 30 C3 24 6 20 11 20 C16 20 19 24 19 30 V46 H3Z" fill="url(#pb-shine)"/>';
+  const penSvg = (k, c) => `<svg viewBox="0 0 22 66" aria-hidden="true">${k === 'eraser' ? ERASER : DRAW[k](c)}</svg>`;
+  const LABEL = { pen: 'Pen', fineliner: 'Fineliner', pencil: 'Pencil', crayon: 'Crayon', marker: 'Marker', fountain: 'Fountain pen', watercolor: 'Watercolour', brush: 'Brush', calligraphy: 'Calligraphy', highlighter: 'Highlighter', eraser: 'Eraser' };
+  const tpens = $('#pens');
+  const drawTray = () => {
+    tpens.innerHTML = [...KINDS, 'eraser'].map((k) => `<button class="pn${k === tool ? ' on' : ''}" data-tool="${k}" type="button" aria-label="${LABEL[k]}" title="${LABEL[k]}">${penSvg(k, color || DEF[k])}</button>`).join('');
+  };
+  let dpr = 1, color = null, tool = 'fountain';   // color null: every pen shows and writes in its own colour, like in the app
+  const DEF = { pen: '#0d9488', fineliner: '#2563eb', pencil: '#f59e0b', crayon: '#ef4444', marker: '#7c5cff', fountain: '#ff6b4a', watercolor: '#06b6d4', brush: '#e11d48', calligraphy: '#16a34a', highlighter: '#facc15' };
+  drawTray();
   const strokes = []; // kept as points, so undo and resize replay crisp ink
   let cur = null;
 
@@ -82,6 +119,10 @@
     x.globalAlpha = c.alpha || 1;
     x.strokeStyle = c.erase ? '#000' : s.color; x.lineWidth = p[2];
     x.beginPath(); x.moveTo(m0[0], m0[1]); x.quadraticCurveTo(q[0], q[1], m1[0], m1[1]); x.stroke();
+    if (c.crayon) { // waxy grain: two thin offset lines of the same colour
+      x.globalAlpha = 0.5; x.lineWidth = p[2] * 0.45;
+      for (const o of [-2, 2]) { x.beginPath(); x.moveTo(m0[0] + o, m0[1] - o); x.quadraticCurveTo(q[0] + o, q[1] - o, m1[0] + o, m1[1] - o); x.stroke(); }
+    }
     x.globalAlpha = 1;
   };
   const dot = (s) => {
@@ -107,7 +148,7 @@
     if (e.pointerType === 'touch' && !cv.classList.contains('live')) return;
     cv.setPointerCapture(e.pointerId);
     const [x, y] = pos(e), c = PENS[tool]; lw = c.w[1];
-    cur = { tool, color, pts: [[x, y, c.speed ? c.w[1] * 0.7 : c.w[0]]] };
+    cur = { tool, color: color || DEF[tool] || '#0f1b2d', pts: [[x, y, c.speed || c.brush ? (c.w[0] + c.w[1]) / 2 : c.w[0]]] };
     strokes.push(cur); dot(cur);
     const tn = $('#trynote'); if (tn) tn.style.opacity = '0';
   });
@@ -119,7 +160,10 @@
       const [x, y] = pos(ev), last = cur.pts[cur.pts.length - 1];
       const d = Math.hypot(x - last[0], y - last[1]);
       if (d < 0.8) continue;
-      if (c.speed) { const t = Math.max(c.w[0], c.w[1] - d * 0.11); lw += (t - lw) * 0.3; } else lw = c.w[0];
+      if (c.speed) { const t = Math.max(c.w[0], c.w[1] - d * 0.11); lw += (t - lw) * 0.3; }
+      else if (c.brush) { const t = Math.max(c.w[0], c.w[1] - d * 0.45); lw += (t - lw) * 0.2; }       // slow = thick, fast = thin
+      else if (c.nib) { const ang = Math.atan2(y - last[1], x - last[0]); lw = c.w[0] + (c.w[1] - c.w[0]) * Math.abs(Math.sin(ang - Math.PI / 4)); } // flat nib
+      else lw = c.w[0];
       cur.pts.push([x, y, lw]); seg(cur, cur.pts.length - 1); // only the newest piece is painted
     }
   });
@@ -135,13 +179,13 @@
   tray.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.tool) setTool(b.dataset.tool);
-    else if (b.dataset.c) { color = b.dataset.c; $$('.sw', tray).forEach((s) => s.classList.toggle('on', s === b)); if (tool === 'eraser') setTool('fountain'); cv.classList.add('live'); }
+    else if (b.dataset.c) { color = b.dataset.c; $$('.sw', tray).forEach((s) => s.classList.toggle('on', s === b)); if (tool === 'eraser') setTool('fountain'); cv.classList.add('live'); drawTray(); }
     else if (b.id === 'undo') { strokes.pop(); clearAll(); replay(); }
     else if (b.id === 'clear') { strokes.length = 0; clearAll(); }
   });
   $('#cpick').addEventListener('input', (e) => {
     color = e.target.value; $$('.sw', tray).forEach((s) => s.classList.remove('on')); $('.wheel', tray).classList.add('on');
-    $('.wheel', tray).style.background = color; if (tool === 'eraser') setTool('fountain');
+    $('.wheel', tray).style.background = color; if (tool === 'eraser') setTool('fountain'); drawTray();
   });
 
   /* ---------- plus chip throws sparkles; tool chip takes turns ---------- */
