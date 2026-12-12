@@ -816,3 +816,25 @@ html{background:linear-gradient(#fff 50%,#efeaff 50%)}
 /* ---- scene 4 (class tools): the dark green panels become white ---- */
 .scene[data-i="3"] .cut{filter:invert(1) hue-rotate(180deg) saturate(.4) brightness(1.08) drop-shadow(0 18px 20px rgba(15,27,45,.2)) drop-shadow(0 0 1px rgba(15,27,45,.35))}
 .scene[data-i="3"] .cut{filter:invert(1) hue-rotate(180deg) saturate(.08) brightness(1.22) contrast(.92) drop-shadow(0 18px 20px rgba(15,27,45,.2)) drop-shadow(0 0 1px rgba(15,27,45,.4))}
+
+/* ABOUT: why we made it + team */
+.about{background:#fff;border-radius:44px 44px 0 0;margin-top:-44px;padding:120px 20px 90px;position:relative;box-shadow:none!important}
+.about h2.hand span{padding:0 .18em;background:linear-gradient(transparent 56%,#d9ccff 56% 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ab-story{max-width:720px;margin:0 auto 54px;text-align:center}
+.ab-story p{font-size:1.1rem;line-height:1.75;color:#3a4256;margin:0 0 16px}
+.ab-story .lead{font-family:var(--hand);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.2;color:var(--navy);margin-bottom:20px}
+.ab-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:960px;margin:0 auto 90px}
+.abc{position:relative;padding:34px 24px 26px;border-radius:6px;box-shadow:0 10px 24px -14px rgba(15,27,45,.35)!important;text-align:center}
+.abc h3{font-family:var(--hand);font-weight:700;font-size:1.9rem;margin:0 0 8px;color:var(--navy)}
+.abc p{margin:0;font-size:1rem;line-height:1.55;color:#3a4256}
+.abc.c1{background:#fff3c4;rotate:-1.6deg}.abc.c2{background:#d8f5ea;rotate:1.2deg}.abc.c3{background:#e6defe;rotate:-.8deg}
+.abc .tape{position:absolute;top:-11px;left:50%;width:74px;height:22px;translate:-50% 0;rotate:-3deg;background:rgba(255,255,255,.7);border:1px solid rgba(15,27,45,.08)}
+.ab-team-h{margin-bottom:38px}
+.ab-person{max-width:420px;margin:0 auto;text-align:center}
+.av{width:132px;height:132px;margin:0 auto 14px;border-radius:50%;background:#e6defe;border:3px solid var(--navy);display:grid;place-items:center;transform:rotate(-3deg)}
+.av span{font-family:var(--hand);font-weight:700;font-size:4.4rem;line-height:1;color:var(--navy)}
+.ab-person .nm{font-family:var(--hand);font-weight:700;font-size:2.6rem;margin:0 0 10px;color:var(--navy)}
+.roles{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.roles li{padding:5px 14px;border-radius:99px;background:#efeaff;color:var(--navy);font-weight:600;font-size:.9rem}
+.ab-person p{margin:0;color:#3a4256;line-height:1.65}
+@media(max-width:760px){.ab-cards{grid-template-columns:1fr;max-width:380px}.about{padding:96px 18px 70px}}

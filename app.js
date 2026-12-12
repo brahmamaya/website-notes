@@ -329,7 +329,7 @@
   }), { threshold: [0, 0.12, 0.8, 1] }).observe(heroEl);
 
   const links = $$('.nav nav a');
-  const secs = ['top', 'tour', 'subjects', 'classroom', 'private', 'download', 'faq'].map((id) => document.getElementById(id)).filter(Boolean);
+  const secs = ['top', 'tour', 'subjects', 'classroom', 'private', 'about', 'download', 'faq'].map((id) => document.getElementById(id)).filter(Boolean);
   const navIO = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     const id = e.target.id;
