@@ -848,3 +848,4 @@ html{background:linear-gradient(#fff 50%,#efeaff 50%)}
 .ab-person{max-width:520px}
 .roles{gap:6px}.roles li{padding:5px 12px;font-size:.86rem;white-space:nowrap}
 @media(max-width:560px){.roles li{font-size:.8rem;padding:4px 10px}}
+.ab-story .lead{max-width:none;margin:0 auto 20px;text-align:center}
