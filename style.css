@@ -784,3 +784,13 @@ html{background:linear-gradient(#fff 50%,#efeaff 50%)}
 
 /* the two big pink/blue tapes on the tour sheet could poke over the heading: removed */
 .sheet .tp{display:none}
+
+/* ---- tour: smaller, always fits the screen height, calmer first scene ---- */
+.tour{padding:84px 0 56px}
+.tour .sec-head{margin-bottom:34px}
+.step{min-height:26vh;padding:16px 14px}
+.stage{top:max(84px,10vh)}
+.scenes{max-width:min(600px,calc((100svh - 200px) * 1.1))}
+.ann{font-size:clamp(1.05rem,1.7vw,1.45rem)}
+.step h3{font-size:clamp(1.7rem,2.6vw,2.2rem)}
+@media(max-width:900px){.scenes{max-width:none}.step{min-height:0}}
