@@ -838,3 +838,5 @@ html{background:linear-gradient(#fff 50%,#efeaff 50%)}
 .roles li{padding:5px 14px;border-radius:99px;background:#efeaff;color:var(--navy);font-weight:600;font-size:.9rem}
 .ab-person p{margin:0;color:#3a4256;line-height:1.65}
 @media(max-width:760px){.ab-cards{grid-template-columns:1fr;max-width:380px}.about{padding:96px 18px 70px}}
+.av{overflow:hidden;width:150px;height:150px;background:#e6defe}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
