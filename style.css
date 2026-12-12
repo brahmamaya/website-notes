@@ -843,3 +843,8 @@ html{background:linear-gradient(#fff 50%,#efeaff 50%)}
 .f-cols{grid-template-columns:repeat(3,auto);justify-content:space-between}
 .f-cols a.mail{font-weight:700;overflow-wrap:anywhere}
 @media(max-width:560px){.f-cols{grid-template-columns:1fr 1fr}.f-cols>div:last-child{grid-column:1/-1}}
+.ab-person .nm{margin-bottom:2px}
+.ab-person p.edu{font-family:var(--hand);font-weight:700;font-size:1.35rem;color:#6a47e0;margin:0 0 12px}
+.ab-person{max-width:520px}
+.roles{gap:6px}.roles li{padding:5px 12px;font-size:.86rem;white-space:nowrap}
+@media(max-width:560px){.roles li{font-size:.8rem;padding:4px 10px}}
