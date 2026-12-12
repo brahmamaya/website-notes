@@ -210,6 +210,7 @@
   const pick = (n) => {
     ci = n; chips.forEach((b, k) => b.classList.toggle('on', k === n));
     if (hl) hl.style.setProperty('--x', chips[n].offsetLeft - 8 + 'px');
+    const ch = chips[n].parentElement; ch.dataset.t = n; ch.style.setProperty('--cx', chips[n].offsetLeft + chips[n].offsetWidth / 2 + 'px');
     if (cap) { cap.classList.add('sw'); setTimeout(() => { cap.textContent = chips[n].dataset.n; cap.classList.remove('sw'); }, 160); }
   };
   if (chips.length) {
