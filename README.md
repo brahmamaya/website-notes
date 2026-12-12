@@ -14,3 +14,5 @@ When you change `style.css` or `app.js`, bump the `?v=` number on their links in
 
 ## Photo credits
 `img/photos/*.webp` are cropped from free Pexels photos (Pexels licence: free to use, no attribution required): student 6147369, teacher 7092613, office 5553050.
+
+Photo credits (Made for everyone avatars, Pexels, free licence): student 5212324, teacher 5212320, anyone 3769021.
