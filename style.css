@@ -794,3 +794,7 @@ html{background:linear-gradient(#fff 50%,#efeaff 50%)}
 .ann{font-size:clamp(1.05rem,1.7vw,1.45rem)}
 .step h3{font-size:clamp(1.7rem,2.6vw,2.2rem)}
 @media(max-width:900px){.scenes{max-width:none}.step{min-height:0}}
+
+/* ---- tour: no paper sheet behind the app, the screens sit straight on the notebook page ---- */
+.sheet{display:none}
+.scene .cut{filter:drop-shadow(0 22px 24px rgba(15,27,45,.22)) drop-shadow(0 2px 4px rgba(15,27,45,.18))}
