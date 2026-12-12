@@ -766,3 +766,18 @@ html{background:linear-gradient(#fff 50%,#efeaff 50%)}
 .t3 figcaption{left:auto;right:14px;rotate:3deg}
 @media(max-width:900px){.wwd-i{margin:10px auto 0}}
 @media(max-width:560px){.tile{padding:8px;border-radius:20px}.tile img{border-radius:13px}.tile figcaption{font-size:1.05rem}}
+
+/* ---- What you can do: three real photos as taped-up prints ---- */
+.wwd-i{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,20px);align-items:start;aspect-ratio:auto;max-width:none;position:static;margin:0}
+.pho{position:relative;margin:0;padding:9px 9px 44px;background:#fff;border-radius:6px;box-shadow:0 22px 34px -22px rgba(15,27,45,.5),0 0 0 1px rgba(15,27,45,.07);transition:opacity .8s var(--ease),transform .8s var(--ease),rotate .5s var(--ease),scale .5s var(--ease),box-shadow .4s}
+.pho img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.pho figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--hand);font-weight:700;font-size:1.5rem;line-height:1.2;color:var(--navy)}
+.pho .tape{position:absolute;top:-12px;left:50%;width:70px;height:22px;translate:-50% 0;rotate:-3deg;background:rgba(255,226,138,.85);box-shadow:0 1px 2px rgba(15,27,45,.12)}
+.p1{rotate:-2.5deg;translate:0 22px}.p1 .tape{background:rgba(170,205,255,.85)}
+.p2{rotate:1.5deg;translate:0 -10px}.p2 .tape{rotate:3deg;background:rgba(255,196,214,.88)}
+.p3{rotate:-1.2deg;translate:0 30px}
+.pho:hover{rotate:0deg;scale:1.04;z-index:3;box-shadow:0 32px 46px -24px rgba(15,27,45,.55),0 0 0 1px rgba(15,27,45,.07)}
+@media(max-width:900px){.wwd-i{max-width:620px;margin:14px auto 0}}
+@media(max-width:560px){.pho{padding:6px 6px 34px}.pho figcaption{font-size:1.15rem;bottom:5px}.pho .tape{width:48px;height:16px;top:-9px}}
+.subjects .wwd{grid-template-columns:.9fr 1.1fr}
+@media(max-width:900px){.subjects .wwd{grid-template-columns:1fr}}

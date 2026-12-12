@@ -11,3 +11,6 @@ Open `index.html` through any local server, e.g. `python3 -m http.server`.
 ## Updating
 
 When you change `style.css` or `app.js`, bump the `?v=` number on their links in `index.html`. GitHub Pages caches files for a few minutes, and without a new number a visitor can get the new page with the old styles.
+
+## Photo credits
+`img/photos/*.webp` are cropped from free Pexels photos (Pexels licence: free to use, no attribution required): student 6147369, teacher 7092613, office 5553050.
