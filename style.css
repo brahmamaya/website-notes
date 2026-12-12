@@ -781,3 +781,6 @@ html{background:linear-gradient(#fff 50%,#efeaff 50%)}
 @media(max-width:560px){.pho{padding:6px 6px 34px}.pho figcaption{font-size:1.15rem;bottom:5px}.pho .tape{width:48px;height:16px;top:-9px}}
 .subjects .wwd{grid-template-columns:.9fr 1.1fr}
 @media(max-width:900px){.subjects .wwd{grid-template-columns:1fr}}
+
+/* the two big pink/blue tapes on the tour sheet could poke over the heading: removed */
+.sheet .tp{display:none}
