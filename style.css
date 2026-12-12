@@ -498,8 +498,8 @@ html.has-pen,html.has-pen *{cursor:none!important}
 @media(prefers-reduced-motion:reduce){.timer.run .ring,.timer.low .ring b,.timer.done .ring{animation:none}}
 
 /* ---- pulling the page past the top or bottom (iPad / phone) no longer shows an empty band ---- */
-html{background:linear-gradient(#ebe5d5 50%,#17143f 50%);overscroll-behavior-y:none}
-body{overscroll-behavior-y:none}
+html{background:linear-gradient(#ebe5d5 50%,#17143f 50%)}
+
 
 
 /* ---- demo cards, better: poll (colours, %, leader, crowd), tape (peels), pdf (ink draws itself), zoom (picture vs ink) ---- */
