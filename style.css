@@ -878,3 +878,19 @@ html{background:linear-gradient(#fff 50%,#efeaff 50%)}
   .word{font-size:min(15.2vw,4.3rem)}
 }
 @media(prefers-reduced-motion:reduce){.mnav{transition:none}}
+
+/* CLASSROOM: smaller, tighter board */
+@media(min-width:901px){
+  .board{max-width:940px;gap:20px}
+  .board .demo{padding:20px 20px 18px}
+  .board .demo h3{font-size:1.8rem}
+  .board .poll,.board .timer{min-height:0}
+  .board .timer .ring{width:150px;height:150px;margin:4px auto 12px}
+  .board .timer .ring b{font-size:3rem}
+  .opts{gap:6px}
+  .opts button{grid-template-columns:28px 72px 1fr 26px;padding:5px 10px 5px 6px;font-size:.92rem}
+  .opts b{width:26px;height:26px;font-size:1.2rem}
+  .classroom .sec-head{margin-bottom:34px}
+  .classroom{padding-top:100px;padding-bottom:90px}
+  .board{row-gap:18px}
+}
