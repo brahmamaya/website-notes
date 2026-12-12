@@ -421,3 +421,21 @@
     run();
   })();
 })();
+
+/* phone menu */
+(() => {
+  const b = document.getElementById('burger'), m = document.getElementById('mnav');
+  if (!b || !m) return;
+  let t = 0;
+  const set = (open) => {
+    clearTimeout(t);
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { m.hidden = false; requestAnimationFrame(() => m.classList.add('open')); }
+    else { m.classList.remove('open'); t = setTimeout(() => { m.hidden = true; }, 220); }
+  };
+  b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+  m.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('pointerdown', (e) => { if (!m.hidden && !m.contains(e.target) && !b.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  window.addEventListener('resize', () => { if (innerWidth > 900) set(false); });
+})();
