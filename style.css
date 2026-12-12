@@ -749,3 +749,20 @@ html{background:linear-gradient(#fff 50%,#efeaff 50%)}
 
 /* ---- no lines or shadows where two sections meet ---- */
 .tour,.subjects,.who,.classroom,.private,.download,.faq,.foot{box-shadow:none!important}
+
+/* ---- What you can do: three app screens as a layered collage, each with a handwritten tag ---- */
+.wwd-i{display:block;position:relative;aspect-ratio:1/1.12;max-width:560px;width:100%;margin-left:auto}
+.tile{position:absolute;margin:0;padding:12px;display:block;overflow:visible;border-radius:28px;translate:none;box-shadow:0 26px 40px -26px rgba(15,27,45,.45);transition:opacity .8s var(--ease),transform .8s var(--ease),rotate .5s var(--ease),scale .5s var(--ease),box-shadow .4s}
+.tile img{display:block;width:100%;height:100%;max-width:none;max-height:none;rotate:0deg;object-fit:cover;border-radius:18px;box-shadow:0 0 0 1px rgba(15,27,45,.06)}
+.t2{left:0;top:0;width:100%;aspect-ratio:auto;background:#dff0ff;rotate:-1.2deg;z-index:1}
+.t2 img{width:100%;height:auto;aspect-ratio:1500/941}
+.t1{left:-3%;bottom:0;width:42%;aspect-ratio:4/5.1;background:#ffe3ea;rotate:-3.5deg;z-index:2}
+.t1 img{object-position:top}
+.t3{right:-2%;bottom:3%;width:45%;aspect-ratio:4/5;background:#fff0c4;rotate:3deg;z-index:3}
+.t3 img{object-position:top}
+.tile:hover{rotate:0deg;scale:1.035;z-index:5;box-shadow:0 34px 50px -26px rgba(15,27,45,.5)}
+.wwd-i:hover .tile{transform:none}
+.tile figcaption{position:absolute;left:14px;top:-14px;rotate:-3deg;padding:2px 14px 4px;border-radius:999px;background:#fff;color:var(--navy);font-family:var(--hand);font-weight:700;font-size:1.25rem;line-height:1.2;box-shadow:0 6px 12px -6px rgba(15,27,45,.35);white-space:nowrap}
+.t3 figcaption{left:auto;right:14px;rotate:3deg}
+@media(max-width:900px){.wwd-i{margin:10px auto 0}}
+@media(max-width:560px){.tile{padding:8px;border-radius:20px}.tile img{border-radius:13px}.tile figcaption{font-size:1.05rem}}
